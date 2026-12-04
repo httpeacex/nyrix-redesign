@@ -5,7 +5,7 @@
 
 **[Открыть Live Demo на GitHub Pages →](https://httpeacex.github.io/nyrix-redesign/)**
 
-![NYRIX Cybershield Lime — Hero Preview](./docs/preview-hero.png)
+![NYRIX Cybershield Lime — Hero Preview](./docs/preview-fps-hero.png)
 
 ---
 
