@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #060708;
+  --bg-elev: #0b0d0f;
+  --surface: #101316;
+  --surface-2: #131914;
+  --ink: #f5f8f6;
+  --muted: #939e97;
+  --dim: #636e68;
+  --line: rgba(255, 255, 255, 0.095);
+  --line-hi: rgba(255, 255, 255, 0.19);
+  --lime: #a6ff00;
+  --lime-ink: #060708;
+  --lime-soft: rgba(166, 255, 0, 0.13);
+  --lime-line: rgba(166, 255, 0, 0.48);
+  --lime-glow: rgba(166, 255, 0, 0.28);
+
+  --font-display: 'Unbounded', 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 3px;
+  }
+}
+
+.font-display { font-family: var(--font-display); }
+.font-mono-tech { font-family: var(--font-mono); }
+
+.wrap {
+  width: min(100% - 2 * clamp(18px, 4.5vw, 80px), 1280px);
+  margin-inline: auto;
+}
+
+/* Blueprint background grid */
+.hud-grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Diagonal sci-fi hazard stripes */
+.hazard-bar {
+  height: 11px;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--lime) 0px,
+    var(--lime) 6px,
+    transparent 6px,
+    transparent 13px
+  );
+}
+.hazard-bar--thin {
+  height: 5px;
+  background: repeating-linear-gradient(
+    -55deg,
+    var(--lime) 0px,
+    var(--lime) 5px,
+    transparent 5px,
+    transparent 11px
+  );
+}
+
+/* 45-degree Behance HUD chamfers */
+.chamfer {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.chamfer-lg {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+}
+
+/* Corner L-brackets */
+.hud-brackets { position: relative; }
+.hud-brackets::before,
+.hud-brackets::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+.hud-brackets::before {
+  top: -1px; left: -1px;
+  border-top: 2px solid var(--lime);
+  border-left: 2px solid var(--lime);
+}
+.hud-brackets::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 2px solid var(--lime);
+  border-right: 2px solid var(--lime);
+}
+
+/* 21st.dev Spotlight Card surface */
+.spotlight-shell {
+  position: relative;
+  padding: 1px;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(166, 255, 0, 0.52),
+    rgba(255, 255, 255, 0.1) 52%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+}
+.spotlight-inner {
+  position: relative;
+  height: 100%;
+  background:
+    radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(166, 255, 0, 0.075),
+      transparent 65%
+    ),
+    linear-gradient(180deg, var(--surface) 0%, var(--bg-elev) 100%);
+  overflow: hidden;
+}
+
+/* 21st.dev / Magic UI Border Beam animation */
+@keyframes beamRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.border-beam-wrap {
+  position: relative;
+  padding: 1.5px;
+  overflow: hidden;
+  background: rgba(166, 255, 0, 0.16);
+}
+.border-beam-spinner {
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 265deg,
+    rgba(166, 255, 0, 0.18) 300deg,
+    #a6ff00 340deg,
+    #ffffff 352deg,
+    transparent 360deg
+  );
+  animation: beamRotate 5.5s linear infinite;
+  pointer-events: none;
+}
+
+/* FIXED list: zero display:flex bug! Inline links & bold flow seamlessly */
+.hud-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hud-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #dce3de;
+}
+.hud-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.64em;
+  width: 8px;
+  height: 2px;
+  background: var(--lime);
+}
+.hud-list li a {
+  color: var(--lime);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Pulsing pipeline lines */
+@keyframes pulseDash {
+  from { stroke-dashoffset: 240; }
+  to { stroke-dashoffset: 0; }
+}
+.pulse-path {
+  stroke-dasharray: 28 212;
+  animation: pulseDash 2.8s linear infinite;
+}
+.pulse-path-2 { animation-delay: 0.65s; }
+.pulse-path-3 { animation-delay: 1.3s; }
+
+/* Vertical left Behance rail */
+.lime-rail a {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* 21st.dev Shimmer light sweep on primary CTA */
+@keyframes ctaShimmer {
+  0% { transform: translateX(-140%) skewX(-24deg); }
+  100% { transform: translateX(260%) skewX(-24deg); }
+}
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.cta-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: ctaShimmer 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 21st.dev / recent.design continuous status marquee */
+@keyframes nyrixMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nyrixMarquee 34s linear infinite;
+}
+.marquee-shell:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-spinner,
+  .pulse-path,
+  .cta-shimmer::after,
+  .marquee-track {
+    animation: none !important;
+  }
+}
