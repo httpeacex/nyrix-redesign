@@ -5,39 +5,39 @@ import { SpotlightCard } from './UiPrimitives';
 
 const LANES = [
   {
-    id: 'disk',
+    id: 'cpu',
     idx: '01',
     icon: HardDrive,
-    titleRu: 'Диски и материнская плата',
-    titleEn: 'Drives & Motherboard',
-    tags: 'NVMe Disk · SMBIOS · Motherboard',
-    badge: 'SPOOFED',
-    detailRu: 'Подмена серийных номеров NVMe/SATA, таблиц SMBIOS Type 1/2/3 и UUID материнской платы.',
-    detailEn: 'Spoofs NVMe/SATA serials, SMBIOS Type 1/2/3 tables, and motherboard UUID.',
+    titleRu: 'CPU, таймер и питание',
+    titleEn: 'CPU, Timer & Power',
+    tags: 'Timer 0.5ms · Core Parking · Power Plan',
+    badge: 'TUNED',
+    detailRu: 'Фиксация системного таймера 0.50 ms, снятие парковки ядер Ryzen X3D / Intel P-Core и выделенный игровой план питания.',
+    detailEn: 'Locks Windows high-res timer to 0.50 ms, disables core parking for Ryzen X3D / Intel P-Cores and enables low-latency power profile.',
     path: 'M 468 128 C 536 128, 548 44, 634 44'
   },
   {
     id: 'net',
     idx: '02',
     icon: Network,
-    titleRu: 'Сеть, GPU и процессор AMD',
-    titleEn: 'Network, GPU & AMD CPU',
-    tags: 'MAC Address · GPU PCI · AMD CPU',
-    badge: 'MASKED',
-    detailRu: 'Смена сетевого MAC, маскировка GPU PCI идентификаторов и Premium AMD Hypervisor CPU спуф в Elite.',
-    detailEn: 'Rotates network MAC, masks GPU PCI IDs, and enables Premium AMD Hypervisor CPU spoof in Elite.',
+    titleRu: 'GPU IRQ, ввод и сеть',
+    titleEn: 'GPU IRQ, Input & Network',
+    tags: 'MSI Mode · TCP/UDP QoS · Low Input Lag',
+    badge: 'BOOSTED',
+    detailRu: 'Приоритет прерываний видеокарты (MSI Mode), отключение задержки Nagle и QoS-маршрутизация игрового трафика.',
+    detailEn: 'Configures GPU MSI interrupt priority, disables Nagle delay and optimizes NIC TCP/UDP packet pacing.',
     path: 'M 468 128 L 634 128'
   },
   {
-    id: 'traces',
+    id: 'cache',
     idx: '03',
     icon: Layers,
-    titleRu: 'Следы лаунчеров и ОС',
-    titleEn: 'App Traces & OS Caches',
-    tags: 'Steam · Discord · Браузеры · USBSTOR',
+    titleRu: 'Шейдеры и кеш игр',
+    titleEn: 'Shaders & Game Caches',
+    tags: 'DX12 Cache · NVIDIA/AMD · Steam · Temp',
     badge: 'CLEANED',
-    detailRu: 'Round 2 очистка Chrome/Edge/Opera Local State, Discord Anti-Link Storage, кешей Steam и реестра Enum\\USBSTOR.',
-    detailEn: 'Round 2 cleanup of Chrome/Edge/Opera Local State, Discord Anti-Link Storage, Steam caches, and Enum\\USBSTOR.',
+    detailRu: 'Автоматическая очистка устаревших шейдеров DirectX 12, кешей Steam/Epic и временных файлов ОС после крупных патчей.',
+    detailEn: 'Cleans stale DirectX 12 / GPU shader caches, Steam/Epic temp data and background clutter after game patches.',
     path: 'M 468 128 C 536 128, 548 212, 634 212'
   }
 ];
@@ -47,28 +47,27 @@ const LANES = [
  */
 export function KernelPipelineHub({ lang }) {
   const ru = lang === 'ru';
-  const [activeId, setActiveId] = useState('disk');
+  const [activeId, setActiveId] = useState('cpu');
   const activeLane = LANES.find((l) => l.id === activeId) || LANES[0];
 
   return (
     <SpotlightCard innerClassName="p-6 sm:p-7">
-      {/* Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap mb-6">
         <div>
           <div className="font-mono-tech text-[12px] font-bold uppercase tracking-wider text-white flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#a6ff00] shadow-[0_0_8px_#a6ff00]" />
-            {ru ? 'АРХИТЕКТУРА СБРОСА' : 'KERNEL RESET ARCHITECTURE'}
+            {ru ? 'АРХИТЕКТУРА ОПТИМИЗАЦИИ' : 'OPTIMIZATION ARCHITECTURE'}
             <span className="text-[#7c8881] font-medium">// ANIMATED BEAM HUB</span>
           </div>
           <p className="font-mono-tech text-[11px] text-[#839089] mt-1">
             {ru
-              ? 'Наведи или кликни на контур справа — увидишь какие идентификаторы очищает NYRIX'
-              : 'Hover or click any contour on the right to inspect what NYRIX resets'}
+              ? 'Наведи или кликни на контур справа — увидишь какие подсистемы ускоряет NYRIX'
+              : 'Hover or click any contour on the right to inspect what NYRIX tunes'}
           </p>
         </div>
         <div className="flex items-center gap-2 font-mono-tech text-[11px]">
           <span className="px-2.5 py-1 bg-[#a6ff00]/12 border border-[#a6ff00]/45 text-[#a6ff00] font-bold">
-            BOOTBYPASS · SMSS
+            TIMER · 0.50 MS
           </span>
           <span className="px-2.5 py-1 bg-white/[0.03] border border-white/12 text-[#b8c4bd]">
             ~30 СЕК
@@ -76,9 +75,7 @@ export function KernelPipelineHub({ lang }) {
         </div>
       </div>
 
-      {/* Desktop 3-Zone AnimatedBeam Stage */}
       <div className="relative grid grid-cols-1 lg:grid-cols-[240px_1fr_370px] gap-6 lg:gap-0 items-center min-h-[256px]">
-        {/* Animated SVG Beam Fibers connecting Left -> Center CPU -> 3 Right Nodes (Desktop) */}
         <svg
           viewBox="0 0 960 256"
           fill="none"
@@ -87,12 +84,6 @@ export function KernelPipelineHub({ lang }) {
           aria-hidden="true"
         >
           <defs>
-            <linearGradient id="beamActive" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#a6ff00" stopOpacity="0" />
-              <stop offset="45%" stopColor="#a6ff00" stopOpacity="1" />
-              <stop offset="70%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="100%" stopColor="#a6ff00" stopOpacity="0" />
-            </linearGradient>
             <filter id="beamGlow" x="-20%" y="-20%" width="140%" height="140%">
               <feGaussianBlur stdDeviation="3" result="blur" />
               <feMerge>
@@ -102,7 +93,6 @@ export function KernelPipelineHub({ lang }) {
             </filter>
           </defs>
 
-          {/* Left 2 input tracks -> Center CPU */}
           <path d="M 232 76 C 288 76, 300 128, 356 128" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
           <path d="M 232 180 C 288 180, 300 128, 356 128" stroke="rgba(255,255,255,0.12)" strokeWidth="1.5" />
           <path
@@ -122,7 +112,6 @@ export function KernelPipelineHub({ lang }) {
             className="pulse-path pulse-path-2"
           />
 
-          {/* Center CPU -> 3 Right Output Tracks */}
           {LANES.map((lane, idx) => {
             const isSel = lane.id === activeId;
             return (
@@ -146,7 +135,6 @@ export function KernelPipelineHub({ lang }) {
           })}
         </svg>
 
-        {/* LEFT COLUMN: 2 Glass Input Nodes */}
         <div className="relative z-10 flex flex-col gap-4">
           <div className="p-4 bg-[#0b0e10]/95 border border-white/14 hover:border-[#a6ff00]/50 transition-colors">
             <div className="flex items-center gap-3">
@@ -155,7 +143,7 @@ export function KernelPipelineHub({ lang }) {
               </span>
               <div className="min-w-0">
                 <div className="font-display text-[12.5px] font-bold uppercase text-white">Лаунчер NYRIX</div>
-                <div className="font-mono-tech text-[10.5px] text-[#86938c] mt-0.5">Ключ · 5 профилей Vault</div>
+                <div className="font-mono-tech text-[10.5px] text-[#86938c] mt-0.5">5 игровых профилей</div>
               </div>
             </div>
           </div>
@@ -166,17 +154,15 @@ export function KernelPipelineHub({ lang }) {
                 <ShieldCheck className="w-4 h-4 text-[#a6ff00]" />
               </span>
               <div className="min-w-0">
-                <div className="font-display text-[12.5px] font-bold uppercase text-white">BIOS Pre-Check</div>
-                <div className="font-mono-tech text-[10.5px] text-[#86938c] mt-0.5">Secure Boot ON · TPM 2.0</div>
+                <div className="font-display text-[12.5px] font-bold uppercase text-white">System Pre-Check</div>
+                <div className="font-mono-tech text-[10.5px] text-[#86938c] mt-0.5">XMP / EXPO · Game Mode</div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* CENTER: 21st.dev Glowing CPU Core Node */}
         <div className="relative z-10 flex items-center justify-center py-4 lg:py-0">
           <div className="relative flex items-center justify-center">
-            {/* Soft concentric pulse ring */}
             <motion.div
               animate={{ scale: [1, 1.12, 1], opacity: [0.32, 0.12, 0.32] }}
               transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
@@ -184,7 +170,6 @@ export function KernelPipelineHub({ lang }) {
             />
             <div className="absolute w-36 h-36 rounded-full bg-[#a6ff00]/12 blur-2xl pointer-events-none" />
 
-            {/* PCB pins top & bottom */}
             <div className="absolute -top-2.5 flex gap-2" aria-hidden="true">
               {[0, 1, 2, 3, 4, 5].map((n) => (
                 <span key={n} className="w-1 h-2.5 bg-[#a6ff00]/55" />
@@ -196,7 +181,6 @@ export function KernelPipelineHub({ lang }) {
               ))}
             </div>
 
-            {/* Chamfered Kernel Processor Hub */}
             <div className="border-beam-wrap chamfer w-[212px]">
               <div className="border-beam-spinner" aria-hidden="true" />
               <div className="relative z-10 chamfer bg-[#0b0f0c] px-5 py-4 text-center">
@@ -204,7 +188,7 @@ export function KernelPipelineHub({ lang }) {
                   <Cpu className="w-5 h-5" />
                 </div>
                 <div className="font-display text-[13.5px] font-extrabold uppercase tracking-wide text-white">
-                  KERNEL RING-0
+                  NYRIX ENGINE
                 </div>
                 <div className="font-mono-tech text-[10.5px] text-[#a6ff00] mt-1">
                   AMD / Intel · Win 11 24H2
@@ -214,7 +198,6 @@ export function KernelPipelineHub({ lang }) {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: 3 Interactive Output Contour Cards */}
         <div className="relative z-10 flex flex-col gap-3">
           {LANES.map((lane) => {
             const Icon = lane.icon;
@@ -225,7 +208,7 @@ export function KernelPipelineHub({ lang }) {
                 type="button"
                 onMouseEnter={() => setActiveId(lane.id)}
                 onClick={() => setActiveId(lane.id)}
-                className={`w-full text-left p-3.5 border transition-all duration-200 flex items-center justify-between gap-3 ${
+                className={`w-full text-left p-3.5 border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer ${
                   isSel
                     ? 'bg-[#a6ff00]/10 border-[#a6ff00] shadow-[0_0_24px_rgba(166,255,0,0.12)]'
                     : 'bg-[#0b0e10]/95 border-white/12 hover:border-white/25'
@@ -266,13 +249,12 @@ export function KernelPipelineHub({ lang }) {
         </div>
       </div>
 
-      {/* Live Selected Contour Detail Strip */}
       <div className="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-4 flex-wrap font-mono-tech text-[11.5px]">
         <div className="text-[#d3ddd7]">
           <span className="text-[#a6ff00] font-bold mr-2">[{activeLane.idx} // {activeLane.badge}]</span>
           {ru ? activeLane.detailRu : activeLane.detailEn}
         </div>
-        <span className="text-[#7c8881] shrink-0">SHA-256 Revert Backup</span>
+        <span className="text-[#7c8881] shrink-0">SHA-256 Revert Snapshot</span>
       </div>
     </SpotlightCard>
   );

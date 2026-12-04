@@ -16,84 +16,84 @@ import { ChamferButton, MotionTabs, SectionReveal, SpotlightCard } from './UiPri
 
 const MATRIX_ROWS = [
   {
-    featureRu: 'Rust Modded (Oxide / Carbon / uMod), CS2, GTA',
-    featureEn: 'Rust Modded (Oxide / Carbon / uMod), CS2, GTA',
+    featureRu: 'Готовые пресеты для Rust, CS2, GTA V и шутеров',
+    featureEn: 'Ready presets for Rust, CS2, GTA V & shooters',
     lite: true,
-    elite: true
+    pro: true
   },
   {
-    featureRu: 'Rust Official (Facepunch), Apex, Fortnite*, Delta Force',
-    featureEn: 'Rust Official (Facepunch), Apex, Fortnite*, Delta Force',
+    featureRu: 'Тонкая настройка CPU Affinity (Ryzen X3D / Intel P-Core)',
+    featureEn: 'Advanced CPU Affinity (Ryzen X3D / Intel P-Core)',
     lite: false,
-    elite: true
+    pro: true
   },
   {
     featureRu: 'Поддержка Windows 10 / 11 24H2',
     featureEn: 'Windows 10 / 11 24H2 Support',
     liteTextRu: 'Нативно',
     liteTextEn: 'Native',
-    eliteTextRu: 'BootBypass',
-    eliteTextEn: 'BootBypass'
+    proTextRu: '0.50 ms Engine',
+    proTextEn: '0.50 ms Engine'
   },
   {
-    featureRu: 'Multi-profile HWID Vault (до 5 профилей, Hot Swap)',
-    featureEn: 'Multi-profile HWID Vault (up to 5 profiles, Hot Swap)',
+    featureRu: 'Multi-profile Preset Vault (до 5 профилей, Hot Swap)',
+    featureEn: 'Multi-profile Preset Vault (up to 5 profiles, Hot Swap)',
     lite: true,
-    elite: true
+    pro: true
   },
   {
-    featureRu: 'Очистка следов Steam, Discord, браузеров, USBSTOR',
-    featureEn: 'Steam, Discord, browser & USBSTOR trace cleaner',
+    featureRu: 'Очистка кеша DirectX 12, NVIDIA/AMD и Steam',
+    featureEn: 'DirectX 12, NVIDIA/AMD & Steam shader cache cleaner',
     lite: true,
-    elite: true
+    pro: true
   },
   {
-    featureRu: 'Ядерный драйвер Kernel Ring-0 (AMD / Intel)',
-    featureEn: 'Kernel Ring-0 driver (AMD / Intel)',
+    featureRu: 'GPU MSI Mode + приоритет прерываний IRQ',
+    featureEn: 'GPU MSI Mode + high-priority IRQ scheduling',
     lite: false,
-    elite: true
+    pro: true
   },
   {
-    featureRu: 'Premium AMD Hypervisor CPU спуф в комплекте',
-    featureEn: 'Premium AMD Hypervisor CPU spoof included',
+    featureRu: 'Сетевой буст TCP/UDP (Nagle Off, QoS DSCP)',
+    featureEn: 'Network TCP/UDP tuning (Nagle Off, QoS DSCP)',
     lite: false,
-    elite: true
+    pro: true
   },
   {
-    featureRu: 'Приоритетная поддержка (<1ч) + Early Access билды',
-    featureEn: 'Priority support (<1h) + Early Access builds',
+    featureRu: 'Приоритетная поддержка (<1ч) + ранние пресеты под патчи',
+    featureEn: 'Priority support (<1h) + early game patch presets',
     lite: false,
-    elite: true
+    pro: true
   }
 ];
 
 const CHECKLIST_ITEMS = [
   {
-    id: 'hvci',
+    id: 'xmp',
     icon: Cpu,
-    titleRu: 'HVCI // Memory Integrity',
-    titleEn: 'HVCI // Memory Integrity',
-    badge: 'OFF',
-    descRu: 'Отключить в «Изоляции ядра» Windows перед запуском Elite',
-    descEn: 'Disable in Windows Core Isolation before launching Elite'
-  },
-  {
-    id: 'bios',
-    icon: ShieldCheck,
-    titleRu: 'Secure Boot + TPM 2.0',
-    titleEn: 'Secure Boot + TPM 2.0',
+    titleRu: 'XMP / EXPO профиль ОЗУ',
+    titleEn: 'RAM XMP / EXPO Profile',
     badge: 'ON',
-    descRu: 'Оставить включёнными в BIOS — античиты проверяют их статус',
-    descEn: 'Keep enabled in BIOS — modern anti-cheats verify trust state'
+    descRu: 'Включить профиль частоты памяти в BIOS для ровного 1% Low FPS',
+    descEn: 'Enable memory XMP/EXPO profile in BIOS for smooth 1% Low FPS'
   },
   {
-    id: 'clean',
+    id: 'hags',
+    icon: ShieldCheck,
+    titleRu: 'Game Mode + HAGS',
+    titleEn: 'Game Mode + HAGS',
+    badge: 'ON',
+    descRu: 'Аппаратное планирование GPU и игровой режим Windows 11 24H2',
+    descEn: 'Hardware-accelerated GPU scheduling and Windows 11 Game Mode'
+  },
+  {
+    id: 'shaders',
     icon: Trash2,
-    titleRu: 'Чистка следов',
-    titleEn: 'Close Apps & USB',
+    titleRu: 'Очистка шейдеров',
+    titleEn: 'Shader Cache Reset',
     badge: 'CLEAN',
-    descRu: 'Закрыть Steam, Discord, браузеры и вытащить USB-накопители',
-    descEn: 'Close Steam, Discord, browsers and unplug external USB drives'
+    descRu: 'Удалить старые кеши DirectX 12 и Steam после крупного апдейта',
+    descEn: 'Clear stale DirectX 12 and Steam caches after major game patches'
   },
   {
     id: 'revert',
@@ -101,8 +101,8 @@ const CHECKLIST_ITEMS = [
     titleRu: 'Откат // Revert',
     titleEn: 'Rollback // Revert',
     badge: 'AUTO',
-    descRu: 'Возврат исходных серийников в 1 клик внутри лаунчера',
-    descEn: 'Restore original hardware serials in 1 click inside launcher'
+    descRu: 'Возврат заводских настроек Windows в 1 клик внутри лаунчера',
+    descEn: 'Restore stock Windows parameters in 1 click inside the launcher'
   }
 ];
 
@@ -111,9 +111,9 @@ const CHECKLIST_ITEMS = [
  */
 export function EditionsAndFlow({ lang, onOpenCabinet }) {
   const ru = lang === 'ru';
-  const [view, setView] = useState('cards'); // 'cards' | 'matrix'
+  const [view, setView] = useState('cards');
   const [activeStep, setActiveStep] = useState(0);
-  const [checked, setChecked] = useState({ hvci: true, bios: true, clean: true, revert: true });
+  const [checked, setChecked] = useState({ xmp: true, hags: true, shaders: true, revert: true });
 
   const steps = [
     {
@@ -123,24 +123,24 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
       icon: KeyRound,
       metaRu: '~15 сек · без карты',
       metaEn: '~15s · no card',
-      titleRu: 'Ключ или Trial\u00A024ч',
-      titleEn: 'License or 24h Trial',
+      titleRu: 'Выбор профиля или Trial\u00A024ч',
+      titleEn: 'Pick a Plan or 24h Trial',
       bodyRu: (
         <>
-          Зарегистрируйся на сайте и купи ключ в{' '}
+          Открой{' '}
           <button
             type="button"
             onClick={onOpenCabinet}
             className="text-[#a6ff00] underline underline-offset-4 cursor-pointer"
           >
-            личном кабинете
+            личный кабинет
           </button>{' '}
-          (или активируй бесплатный Trial на 24&nbsp;часа вверху страницы).
+          и активируй ключ (или протестируй бесплатный Trial на 24&nbsp;часа вверху страницы).
         </>
       ),
       bodyEn: (
         <>
-          Create an account and pick a key in the{' '}
+          Open the{' '}
           <button
             type="button"
             onClick={onOpenCabinet}
@@ -148,7 +148,7 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
           >
             user portal
           </button>{' '}
-          (or activate the free 24h Trial at the top of the page).
+          and activate a preset key (or try the free 24h Trial at the top of the page).
         </>
       )
     },
@@ -157,28 +157,28 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
       stepRu: 'ШАГ 02',
       stepEn: 'STEP 02',
       icon: Play,
-      metaRu: 'Admin · Round 2 Clean',
-      metaEn: 'Admin · Round 2 Clean',
-      titleRu: 'Запуск лаунчера',
-      titleEn: 'Run the Launcher',
+      metaRu: 'Admin · Backup OK',
+      metaEn: 'Admin · Backup OK',
+      titleRu: 'Запуск NYRIX Engine',
+      titleEn: 'Launch NYRIX Engine',
       bodyRu:
-        'Скачай актуальный билд из кабинета, закрой игры, Steam, Discord, браузеры и запусти NYRIX от имени Администратора.',
+        'Запусти утилиту от имени Администратора — она автоматически сделает SHA-256 снимок текущих настроек Windows перед оптимизацией.',
       bodyEn:
-        'Download the latest build from your portal, close games, Steam, Discord and browsers, then run NYRIX as Administrator.'
+        'Run the utility as Administrator — it automatically saves a SHA-256 snapshot of your stock Windows configuration first.'
     },
     {
       num: '03',
       stepRu: 'ШАГ 03',
       stepEn: 'STEP 03',
       icon: Zap,
-      metaRu: 'Reboot · SHA-256 Backup',
-      metaEn: 'Reboot · SHA-256 Backup',
-      titleRu: 'Перезагрузка и игра',
-      titleEn: 'Reboot & Play Clean',
+      metaRu: '30 сек · 1% Low Boost',
+      metaEn: '30s · 1% Low Boost',
+      titleRu: 'Применение и игра',
+      titleEn: 'Apply & Play Smooth',
       bodyRu:
-        'Вставь ключ, нажми «Запустить полную защиту» и перезагрузи ПК — 30\u00A0секунд, и система выходит с чистым HWID.',
+        'Выбери пресет под свою игру, нажми «Применить оптимизацию» и запускай матч с ровным фреймтаймом и минимальной задержкой ввода.',
       bodyEn:
-        'Paste your key, click "Start Full Protection" and reboot — 30\u00A0seconds later Windows boots with a clean HWID.'
+        'Select your game preset, click "Apply Optimization" and jump straight into a match with smooth frame pacing.'
     }
   ];
 
@@ -195,7 +195,7 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
                 {ru ? '02 // ВЫБОР ВЕРСИИ И ЗАПУСК' : '02 // EDITIONS & LAUNCH FLOW'}
               </div>
               <h2 className="font-display text-[clamp(26px,3vw,40px)] leading-[1.1] font-extrabold uppercase tracking-tight">
-                {ru ? 'LITE ИЛИ ELITE — КАК ПОЛЬЗОВАТЬСЯ' : 'LITE VS ELITE — HOW IT WORKS'}
+                {ru ? 'LITE ИЛИ PRO — КАК ПОЛЬЗОВАТЬСЯ' : 'LITE VS PRO — HOW IT WORKS'}
               </h2>
             </div>
 
@@ -214,7 +214,6 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
           </div>
         </SectionReveal>
 
-        {/* PART A: Editions Overview OR shadcn/ui Comparison Matrix */}
         <AnimatePresence mode="wait">
           {view === 'cards' ? (
             <motion.div
@@ -230,7 +229,7 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
                   <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-white/15 bg-white/[0.04] font-mono-tech text-[10.5px] font-bold uppercase tracking-wider text-[#cfd8d2]">
                       <Layers className="w-3.5 h-3.5 text-[#a6ff00]" />
-                      USER-MODE · HWID VAULT
+                      BASE PRESETS · 5 PROFILES
                     </span>
                     <span className="font-mono-tech text-[12.5px] font-bold text-[#a6ff00] whitespace-nowrap">
                       {ru ? 'от 280\u00A0₽ (1д) · 1\u00A0100\u00A0₽ (30д)' : 'from $3 (1d) · $12 (30d)'}
@@ -239,17 +238,17 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
                   <h3 className="font-display text-[22px] font-extrabold uppercase mb-2.5">NYRIX LITE</h3>
                   <p className="text-[15.5px] text-[#bfc9c3] mb-5">
                     {ru
-                      ? 'Для большинства игр и рабочих задач. Полностью работает на любой Windows\u00A010/11, включая самую новую 24H2.'
-                      : 'Built for modded servers, softer anti-cheats and daily multi-account workflows on Windows 10/11 24H2.'}
+                      ? 'Базовая оптимизация Windows 10/11 24H2 под популярные шутеры, очистка кеша и 5 сохраняемых профилей.'
+                      : 'Essential Windows 10/11 24H2 optimization for popular shooters, shader cleanup and 5 saved presets.'}
                   </p>
                   <ul className="hud-list">
-                    <li>Rust на моддовых серверах — modded (Oxide / Carbon / uMod)</li>
-                    <li>CS2, GTA Online и мягкие community-античиты</li>
-                    <li>Несколько аккаунтов на одной машине без связки</li>
-                    <li>Ресейл Steam, сброс привязки VPN и партнёрских сетей</li>
-                    <li><strong>Multi-profile HWID Vault</strong> — до 5&nbsp;профилей с hot swap</li>
-                    <li>Discord anti-link cleanup и очистка следов браузеров</li>
-                    <li>Faster update channel — ежечасная проверка обновлений</li>
+                    <li>Готовые игровые профили для Rust, CS2, GTA V и Valorant</li>
+                    <li>Отключение фоновой телеметрии и лишних служб автозагрузки</li>
+                    <li>Очистка кеша DirectX 12, Steam и временных файлов ОС</li>
+                    <li>Игровой план питания и снятие парковки ядер CPU</li>
+                    <li><strong>Multi-profile Preset Vault</strong> — до 5&nbsp;профилей с hot swap</li>
+                    <li>Мгновенный откат к заводским параметрам Windows (Revert)</li>
+                    <li>Автообновление профилей после патчей игр</li>
                   </ul>
                 </div>
                 <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between gap-3 flex-wrap">
@@ -266,31 +265,31 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
                   <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#a6ff00] text-[#060708] font-mono-tech text-[10.5px] font-extrabold uppercase tracking-wider">
                       <Cpu className="w-3.5 h-3.5" />
-                      RING-0 KERNEL · AMD CPU
+                      PRO ENGINE · 0.50 MS
                     </span>
                     <span className="font-mono-tech text-[12.5px] font-bold text-[#a6ff00] whitespace-nowrap">
                       {ru ? 'от 750\u00A0₽ (1д) · 2\u00A0800\u00A0₽ (30д)' : 'from $8 (1d) · $30 (30d)'}
                     </span>
                   </div>
-                  <h3 className="font-display text-[22px] font-extrabold uppercase mb-2.5">NYRIX ELITE</h3>
+                  <h3 className="font-display text-[22px] font-extrabold uppercase mb-2.5">NYRIX PRO</h3>
                   <p className="text-[15.5px] text-[#bfc9c3] mb-5">
                     {ru
-                      ? 'Всё из Lite плюс ядерный драйвер для жёстких античитов, Premium AMD CPU спуф в комплекте и приоритетная поддержка. Windows\u00A011 24H2 — через BootBypass.'
-                      : 'Everything in Lite plus Ring-0 kernel driver for strict anti-cheats, Premium AMD CPU spoof and <1h Telegram support.'}
+                      ? 'Всё из Lite плюс точная настройка таймера 0.50 ms, приоритет GPU MSI Mode, оптимизация Ryzen X3D / Intel P-Core и сетевой QoS.'
+                      : 'Everything in Lite plus 0.50 ms timer lock, GPU MSI Mode priority, Ryzen X3D / Intel P-Core affinity and network QoS.'}
                   </p>
                   <ul className="hud-list">
-                    <li>Rust на официальных серверах Facepunch</li>
-                    <li>Apex Legends, Fortnite (кроме турниров), Delta Force</li>
-                    <li><strong>Kernel driver</strong> (AMD / Intel anti-cheat bypass)</li>
-                    <li><strong>Premium AMD hypervisor CPU спуф</strong> — включён в комплект</li>
-                    <li><strong>Приоритетная поддержка</strong> — ответ до 1&nbsp;часа в Telegram</li>
-                    <li>Ранний доступ (Early access) на новые обходы и билды</li>
+                    <li>Максимальный 1% Low в Rust, Apex Legends, Fortnite и Delta Force</li>
+                    <li><strong>GPU MSI Mode &amp; IRQ Priority</strong> — минимум системных задержек</li>
+                    <li><strong>CPU Scheduler Tuning</strong> для AMD Ryzen X3D и Intel Hybrid</li>
+                    <li><strong>Network QoS Stack</strong> — Nagle Off и стабильный пинг без потерь</li>
+                    <li>Выделенный профиль <strong>Stream + OBS NVENC</strong> без дропов кадров</li>
+                    <li>Приоритетная поддержка (&lt;1&nbsp;часа) и ранний доступ к пресетам</li>
                   </ul>
                 </div>
                 <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between gap-3 flex-wrap">
-                  <span className="font-mono-tech text-[11px] text-[#a6ff00]">WIN 11 24H2 · BOOTBYPASS</span>
+                  <span className="font-mono-tech text-[11px] text-[#a6ff00]">WIN 11 24H2 · LOW-LATENCY</span>
                   <a href="#pricing" className="font-mono-tech text-[11.5px] font-bold uppercase text-[#a6ff00] hover:underline">
-                    {ru ? 'Тарифы Elite ↓' : 'See Elite plans ↓'}
+                    {ru ? 'Тарифы Pro ↓' : 'See Pro plans ↓'}
                   </a>
                 </div>
               </SpotlightCard>
@@ -310,7 +309,7 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
                     <thead>
                       <tr className="border-b border-white/12 bg-[#080b0d]">
                         <th className="py-4 px-5 font-mono-tech text-[11px] uppercase tracking-wider text-[#8e9b93]">
-                          {ru ? 'Параметр / Контур защиты' : 'Capability / Layer'}
+                          {ru ? 'Параметр / Модуль оптимизации' : 'Capability / Tuning Module'}
                         </th>
                         <th className="py-4 px-5 font-display text-[13px] font-extrabold uppercase text-white w-[160px] text-center">
                           LITE
@@ -319,7 +318,7 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
                           </span>
                         </th>
                         <th className="py-4 px-5 font-display text-[13px] font-extrabold uppercase text-[#a6ff00] bg-[#a6ff00]/[0.07] border-l border-[#a6ff00]/25 w-[180px] text-center">
-                          ELITE
+                          PRO
                           <span className="block font-mono-tech text-[10.5px] font-semibold text-[#d3e6a8] mt-0.5">
                             {ru ? '2 800 ₽ / 30д' : '$30 / 30d'}
                           </span>
@@ -351,9 +350,9 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
                             )}
                           </td>
                           <td className="py-3.5 px-5 text-center bg-[#a6ff00]/[0.045] border-l border-[#a6ff00]/20">
-                            {row.eliteTextRu ? (
+                            {row.proTextRu ? (
                               <span className="inline-block px-2 py-0.5 bg-[#a6ff00]/16 border border-[#a6ff00]/45 font-mono-tech text-[11px] font-bold text-[#a6ff00]">
-                                {ru ? row.eliteTextRu : row.eliteTextEn}
+                                {ru ? row.proTextRu : row.proTextEn}
                               </span>
                             ) : (
                               <span className="inline-flex items-center justify-center w-6 h-6 bg-[#a6ff00] text-[#060708]">
@@ -373,7 +372,7 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
                       : 'Unsure which edition fits? Test with the free 24h Lite Trial first.'}
                   </span>
                   <ChamferButton onClick={onOpenCabinet} className="min-h-[40px] px-5 text-[11px]">
-                    {ru ? 'Открыть кабинет / Trial 24ч' : 'Open Portal / 24h Trial'}
+                    {ru ? 'Открыть демо / Trial 24ч' : 'Open Demo / 24h Trial'}
                   </ChamferButton>
                 </div>
               </SpotlightCard>
@@ -385,7 +384,7 @@ export function EditionsAndFlow({ lang, onOpenCabinet }) {
         <SectionReveal delay={0.05} className="mb-8">
           <div className="hidden md:flex items-center justify-between gap-4 mb-4 px-1">
             <span className="font-mono-tech text-[11px] font-bold uppercase tracking-wider text-[#8e9b93]">
-              {ru ? 'ПОРЯДОК ЗАПУСКА // 3 ШАГА ДО ЧИСТОГО HWID' : 'LAUNCH SEQUENCE // 3 STEPS TO CLEAN HWID'}
+              {ru ? 'ПОРЯДОК ЗАПУСКА // 3 ШАГА ДО СТАБИЛЬНОГО FPS' : 'LAUNCH SEQUENCE // 3 STEPS TO SMOOTH FPS'}
             </span>
             <div className="flex-1 max-w-[420px] h-1 bg-white/10 overflow-hidden">
               <motion.div

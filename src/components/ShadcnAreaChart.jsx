@@ -13,48 +13,48 @@ import { MotionTabs, SpotlightCard } from './UiPrimitives';
 
 const DATASETS = {
   '7': {
-    eliteAvg: '98%',
-    liteAvg: '91%',
-    patchAvgRu: '~15 мин',
-    patchAvgEn: '~15 min',
+    proAvg: '97%',
+    liteAvg: '89%',
+    frameAvgRu: '6.4 мс',
+    frameAvgEn: '6.4 ms',
     rows: [
-      { day: 'Д1', ver: 'v3.9.16', elite: 96, lite: 88, response: '18 мин' },
-      { day: 'Д2', ver: 'v3.9.17', elite: 98, lite: 89, response: '16 мин' },
-      { day: 'Д3', ver: 'v3.9.18', elite: 97, lite: 87, response: '21 мин' },
-      { day: 'Д4', ver: 'v3.9.19', elite: 99, lite: 91, response: '14 мин' },
-      { day: 'Д5', ver: 'v3.9.20', elite: 99, lite: 92, response: '12 мин' },
-      { day: 'Д6', ver: 'v3.9.21', elite: 98, lite: 93, response: '15 мин' },
-      { day: 'Д7', ver: 'v3.9.22', elite: 100, lite: 94, response: '11 мин' }
+      { day: 'Д1', ver: 'v3.9.16', pro: 95, lite: 87, frametime: '6.8 мс' },
+      { day: 'Д2', ver: 'v3.9.17', pro: 97, lite: 88, frametime: '6.6 мс' },
+      { day: 'Д3', ver: 'v3.9.18', pro: 96, lite: 87, frametime: '6.7 мс' },
+      { day: 'Д4', ver: 'v3.9.19', pro: 98, lite: 90, frametime: '6.3 мс' },
+      { day: 'Д5', ver: 'v3.9.20', pro: 98, lite: 91, frametime: '6.2 мс' },
+      { day: 'Д6', ver: 'v3.9.21', pro: 98, lite: 91, frametime: '6.2 мс' },
+      { day: 'Д7', ver: 'v3.9.22', pro: 99, lite: 92, frametime: '6.0 мс' }
     ]
   },
   '30': {
-    eliteAvg: '93%',
-    liteAvg: '83%',
-    patchAvgRu: '~21 мин',
-    patchAvgEn: '~21 min',
+    proAvg: '94%',
+    liteAvg: '84%',
+    frameAvgRu: '6.9 мс',
+    frameAvgEn: '6.9 ms',
     rows: [
-      { day: '1 дн', ver: 'v3.9.10', elite: 84, lite: 72, response: '34 мин' },
-      { day: '5 дн', ver: 'v3.9.12', elite: 90, lite: 79, response: '26 мин' },
-      { day: '10 дн', ver: 'v3.9.14', elite: 93, lite: 82, response: '22 мин' },
-      { day: '15 дн', ver: 'v3.9.16', elite: 92, lite: 81, response: '24 мин' },
-      { day: '20 дн', ver: 'v3.9.19', elite: 97, lite: 88, response: '16 мин' },
-      { day: '25 дн', ver: 'v3.9.21', elite: 98, lite: 91, response: '14 мин' },
-      { day: '30 дн', ver: 'v3.9.22', elite: 100, lite: 94, response: '11 мин' }
+      { day: '1 дн', ver: 'v3.9.10', pro: 86, lite: 75, frametime: '8.1 мс' },
+      { day: '5 дн', ver: 'v3.9.12', pro: 91, lite: 80, frametime: '7.5 мс' },
+      { day: '10 дн', ver: 'v3.9.14', pro: 93, lite: 83, frametime: '7.2 мс' },
+      { day: '15 дн', ver: 'v3.9.16', pro: 93, lite: 82, frametime: '7.1 мс' },
+      { day: '20 дн', ver: 'v3.9.19', pro: 96, lite: 88, frametime: '6.5 мс' },
+      { day: '25 дн', ver: 'v3.9.21', pro: 98, lite: 90, frametime: '6.3 мс' },
+      { day: '30 дн', ver: 'v3.9.22', pro: 99, lite: 92, frametime: '6.0 мс' }
     ]
   },
   '90': {
-    eliteAvg: '90%',
-    liteAvg: '80%',
-    patchAvgRu: '~25 мин',
-    patchAvgEn: '~25 min',
+    proAvg: '91%',
+    liteAvg: '81%',
+    frameAvgRu: '7.3 мс',
+    frameAvgEn: '7.3 ms',
     rows: [
-      { day: '1 дн', ver: 'v3.7.4', elite: 76, lite: 64, response: '45 мин' },
-      { day: '15 дн', ver: 'v3.8.0', elite: 83, lite: 71, response: '36 мин' },
-      { day: '30 дн', ver: 'v3.8.5', elite: 88, lite: 77, response: '29 мин' },
-      { day: '45 дн', ver: 'v3.8.9', elite: 92, lite: 82, response: '23 мин' },
-      { day: '60 дн', ver: 'v3.9.4', elite: 95, lite: 86, response: '19 мин' },
-      { day: '75 дн', ver: 'v3.9.15', elite: 98, lite: 90, response: '15 мин' },
-      { day: '90 дн', ver: 'v3.9.22', elite: 100, lite: 94, response: '11 мин' }
+      { day: '1 дн', ver: 'v3.7.4', pro: 79, lite: 68, frametime: '9.2 мс' },
+      { day: '15 дн', ver: 'v3.8.0', pro: 85, lite: 74, frametime: '8.4 мс' },
+      { day: '30 дн', ver: 'v3.8.5', pro: 89, lite: 79, frametime: '7.8 мс' },
+      { day: '45 дн', ver: 'v3.8.9', pro: 92, lite: 83, frametime: '7.2 мс' },
+      { day: '60 дн', ver: 'v3.9.4', pro: 95, lite: 86, frametime: '6.8 мс' },
+      { day: '75 дн', ver: 'v3.9.15', pro: 97, lite: 89, frametime: '6.4 мс' },
+      { day: '90 дн', ver: 'v3.9.22', pro: 99, lite: 92, frametime: '6.0 мс' }
     ]
   }
 };
@@ -66,14 +66,14 @@ function ShadcnTooltip({ active, payload, label, lang }) {
     <div className="border border-[#a6ff00]/45 bg-[#090c0d]/95 px-3.5 py-2.5 shadow-[0_14px_34px_rgba(0,0,0,0.75)] font-mono-tech text-[11.5px]">
       <div className="text-[#8e9a93] text-[10.5px] mb-1.5 flex items-center justify-between gap-4">
         <span>{row?.ver} · {label}</span>
-        <span className="text-[#a6ff00]">{lang === 'ru' ? `патч ${row?.response}` : `patch ${row?.response}`}</span>
+        <span className="text-[#a6ff00]">{lang === 'ru' ? `кадр ${row?.frametime}` : `frame ${row?.frametime}`}</span>
       </div>
       <div className="flex flex-col gap-1">
         {payload.map((entry) => (
           <div key={entry.dataKey} className="flex items-center justify-between gap-5">
             <span className="inline-flex items-center gap-1.5 text-[#dce5df]">
               <span className="w-2 h-2 inline-block" style={{ background: entry.color }} />
-              {entry.dataKey === 'elite' ? 'Elite Kernel' : 'Lite Channel'}
+              {entry.dataKey === 'pro' ? 'Pro Engine' : 'Lite Preset'}
             </span>
             <strong className="text-white">{entry.value}%</strong>
           </div>
@@ -87,11 +87,11 @@ function ShadcnTooltip({ active, payload, label, lang }) {
 export function ShadcnAreaChart({ lang }) {
   const ru = lang === 'ru';
   const [range, setRange] = useState('30');
-  const [activeSeries, setActiveSeries] = useState('both'); // 'both' | 'elite' | 'lite'
+  const [activeSeries, setActiveSeries] = useState('both'); // 'both' | 'pro' | 'lite'
   const cur = DATASETS[range];
   const data = cur.rows;
 
-  const showElite = activeSeries === 'both' || activeSeries === 'elite';
+  const showPro = activeSeries === 'both' || activeSeries === 'pro';
   const showLite = activeSeries === 'both' || activeSeries === 'lite';
 
   return (
@@ -101,19 +101,19 @@ export function ShadcnAreaChart({ lang }) {
         <div className="px-5 py-4 flex flex-col justify-center">
           <div className="font-mono-tech text-[12px] font-bold tracking-wider uppercase text-white inline-flex items-center gap-2">
             <Activity className="w-3.5 h-3.5 text-[#a6ff00] shrink-0" />
-            <span>{ru ? 'РЕАКЦИЯ ПАТЧ-КАНАЛА' : 'PATCH CHANNEL TELEMETRY'}</span>
+            <span>{ru ? 'СТАБИЛЬНОСТЬ 1% LOW' : '1% LOW FRAME STABILITY'}</span>
           </div>
           <div className="font-mono-tech text-[11px] text-[#7c8881] mt-1">
             {ru
-              ? `Средний патч (${range}д): ${cur.patchAvgRu} · клик по плитке фильтрует`
-              : `Avg patch (${range}d): ${cur.patchAvgEn} · click KPI to filter`}
+              ? `Средний frametime (${range}д): ${cur.frameAvgRu} · клик по плитке фильтрует`
+              : `Avg frametime (${range}d): ${cur.frameAvgEn} · click KPI to filter`}
           </div>
         </div>
 
         <div className="flex border-t sm:border-t-0 sm:border-l border-white/10">
           {[
-            { id: 'elite', label: 'Elite Kernel', stat: cur.eliteAvg, sub: 'v3.9.22', accent: true },
-            { id: 'lite', label: 'Lite 24H2', stat: cur.liteAvg, sub: 'Hourly', accent: false }
+            { id: 'pro', label: 'Pro Engine', stat: cur.proAvg, sub: 'v3.9.22', accent: true },
+            { id: 'lite', label: 'Lite Preset', stat: cur.liteAvg, sub: 'Auto', accent: false }
           ].map((k) => {
             const on = activeSeries === k.id || activeSeries === 'both';
             const focused = activeSeries === k.id;
@@ -143,9 +143,9 @@ export function ShadcnAreaChart({ lang }) {
       {/* Timeframe selector row + legend pills */}
       <div className="px-5 pt-4 flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-3 font-mono-tech text-[11px]">
-          <span className={`inline-flex items-center gap-1.5 ${showElite ? 'text-[#e2ebe5]' : 'text-[#5b6660]'}`}>
+          <span className={`inline-flex items-center gap-1.5 ${showPro ? 'text-[#e2ebe5]' : 'text-[#5b6660]'}`}>
             <span className="w-2.5 h-0.5 bg-[#a6ff00] inline-block" />
-            Elite
+            Pro Engine
           </span>
           <span className={`inline-flex items-center gap-1.5 ${showLite ? 'text-[#c4d0c9]' : 'text-[#5b6660]'}`}>
             <span className="w-2.5 h-0.5 bg-[#7b9488] inline-block" />
@@ -165,12 +165,12 @@ export function ShadcnAreaChart({ lang }) {
         />
       </div>
 
-      {/* Recharts AreaChart — fills vertical space cleanly */}
-      <div className="px-4 pt-3 flex-1 min-h-[255px] w-full" role="img" aria-label="Интерактивный график обновлений NYRIX">
+      {/* Recharts AreaChart */}
+      <div className="px-4 pt-3 flex-1 min-h-[255px] w-full" role="img" aria-label="Интерактивный график стабильности кадров NYRIX">
         <ResponsiveContainer width="100%" height={265}>
           <AreaChart data={data} margin={{ top: 12, right: 22, left: -16, bottom: 2 }}>
             <defs>
-              <linearGradient id="fillElite" x1="0" y1="0" x2="0" y2="1">
+              <linearGradient id="fillPro" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#a6ff00" stopOpacity={0.48} />
                 <stop offset="92%" stopColor="#a6ff00" stopOpacity={0.02} />
               </linearGradient>
@@ -208,13 +208,13 @@ export function ShadcnAreaChart({ lang }) {
                 activeDot={{ r: 4, fill: '#0b0e10', stroke: '#9ab5a8', strokeWidth: 2 }}
               />
             )}
-            {showElite && (
+            {showPro && (
               <Area
                 type="monotone"
-                dataKey="elite"
+                dataKey="pro"
                 stroke="#a6ff00"
                 strokeWidth={2.5}
-                fill="url(#fillElite)"
+                fill="url(#fillPro)"
                 activeDot={{ r: 5, fill: '#ffffff', stroke: '#a6ff00', strokeWidth: 2.5 }}
               />
             )}
@@ -222,10 +222,10 @@ export function ShadcnAreaChart({ lang }) {
         </ResponsiveContainer>
       </div>
 
-      {/* Footer note — transparent preview telemetry */}
+      {/* Footer note — honest demo label */}
       <div className="px-5 py-3.5 mt-1 border-t border-white/10 flex items-center justify-between gap-2 flex-wrap font-mono-tech text-[10.5px] text-[#7e8a83]">
-        <span>{ru ? 'Превью-телеметрия · на проде live API' : 'Preview telemetry · binds to live API in prod'}</span>
-        <span className="text-[#a6ff00] font-bold">30 СЕК · REVERT</span>
+        <span>{ru ? 'Демо-телеметрия · портфолио-стенд' : 'Demo telemetry · portfolio showcase'}</span>
+        <span className="text-[#a6ff00] font-bold">0.5 MS · REVERT</span>
       </div>
     </SpotlightCard>
   );

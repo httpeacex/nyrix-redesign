@@ -5,89 +5,89 @@ import {
   Crosshair,
   GlobeLock,
   Layers,
-  PackageCheck,
+  Radio,
   ShieldCheck
 } from 'lucide-react';
 import { SectionReveal, SpotlightCard } from './UiPrimitives';
 
 const GAMES = [
   {
-    id: 'rust-mod',
-    name: 'Rust Modded',
-    tier: 'LITE',
-    priceRu: '1\u00A0100\u00A0₽',
-    priceEn: '$12',
-    ac: 'Oxide / Carbon / uMod',
-    win24: 'Native 24H2',
-    noteRu: 'Полностью работает на Lite (1\u00A0100\u00A0₽) на любой Windows\u00A010/11 24H2. Можно проверить на бесплатном Trial 24ч.',
-    noteEn: 'Fully supported on Lite ($12) across Windows 10/11 24H2. Test with the free 24h Trial first.'
-  },
-  {
-    id: 'rust-off',
-    name: 'Rust Official',
-    tier: 'ELITE',
+    id: 'rust',
+    name: 'Rust',
+    tier: 'PRO',
     priceRu: '2\u00A0800\u00A0₽',
     priceEn: '$30',
-    ac: 'Facepunch · EAC',
-    win24: 'BootBypass SMSS',
-    noteRu: 'Требуется Elite (2\u00A0800\u00A0₽) с ядерным Ring-0 драйвером и AMD CPU спуфом. На 24H2 работает через BootBypass.',
-    noteEn: 'Requires Elite ($30) with Ring-0 kernel driver and AMD CPU spoof. Uses BootBypass on Windows 11 24H2.'
+    api: 'DirectX 12 · Unity',
+    focus: '1% Low & 3D V-Cache',
+    noteRu: 'Снимает микрофризы на густонаселённых серверах, настраивает CPU Affinity под Ryzen X3D / Intel и очищает устаревшие шейдеры.',
+    noteEn: 'Smooths micro-stutters on high-pop servers with Ryzen X3D / Intel CPU affinity tuning and DX12 shader cache cleanup.'
   },
   {
     id: 'cs2',
-    name: 'CS2 / GTA Online',
+    name: 'CS2',
     tier: 'LITE',
-    priceRu: '280\u00A0₽+',
-    priceEn: '$3+',
-    ac: 'VAC / Social Club',
-    win24: 'Native 24H2',
-    noteRu: 'Подходит базовый тариф Lite (от 280\u00A0₽) + очистка кешей Steam и браузеров в Round 2.',
-    noteEn: 'Lite edition (from $3) plus Round 2 Steam & browser trace cleanup covers both games.'
+    priceRu: '1\u00A0100\u00A0₽',
+    priceEn: '$12',
+    api: 'DirectX 11 · Source 2',
+    focus: 'Low Input Latency',
+    noteRu: 'Подходит базовый тариф Lite (от 280\u00A0₽): фиксация игрового плана питания, очистка кеша и стабильный фреймтайм на 240–360 Гц.',
+    noteEn: 'Lite edition (from $3) locks power state, clears shader clutter and delivers consistent frame pacing for 240–360Hz monitors.'
   },
   {
     id: 'apex',
     name: 'Apex Legends',
-    tier: 'ELITE',
+    tier: 'PRO',
     priceRu: '2\u00A0800\u00A0₽',
     priceEn: '$30',
-    ac: 'EA App · EAC',
-    win24: 'BootBypass SMSS',
-    noteRu: 'Требуется Elite с Kernel драйвером. Перед запуском закрой EA App и отключи HVCI.',
-    noteEn: 'Requires Elite kernel driver. Close EA App and disable HVCI before launching.'
+    api: 'DirectX 12',
+    focus: 'Timer 0.5ms + QoS',
+    noteRu: 'Рекомендуется Pro: приоритет GPU MSI Mode, точный таймер 0.50 ms и сетевой стек TCP/UDP без скачков пинга в файтах.',
+    noteEn: 'Pro recommended: GPU MSI Mode priority, 0.50 ms timer lock and low-jitter TCP/UDP network tuning.'
   },
   {
     id: 'fortnite',
-    name: 'Fortnite*',
-    tier: 'ELITE',
+    name: 'Fortnite',
+    tier: 'PRO',
     priceRu: '2\u00A0800\u00A0₽',
     priceEn: '$30',
-    ac: 'EAC (кроме турниров)',
-    win24: 'BootBypass SMSS',
-    noteRu: 'Поддерживается на Elite (кроме турнирных режимов). Secure Boot и TPM 2.0 оставляй включёнными.',
-    noteEn: 'Supported on Elite (excluding tournament playlists). Keep Secure Boot and TPM 2.0 enabled.'
+    api: 'Performance / DX12',
+    focus: 'Endgame Frame Pacing',
+    noteRu: 'Стабилизирует 1% Low в поздних зонах и убирает подгрузки текстур за счёт очистки кешей и отключения парковки ядер.',
+    noteEn: 'Stabilizes late-game 1% Low FPS and eliminates texture hitches via shader cache reset and core unparking.'
   },
   {
     id: 'delta',
     name: 'Delta Force',
-    tier: 'ELITE',
+    tier: 'PRO',
     priceRu: '2\u00A0800\u00A0₽',
     priceEn: '$30',
-    ac: 'ACE Anti-Cheat',
-    win24: 'BootBypass SMSS',
-    noteRu: 'Работает на Elite с Ring-0 обходом. Закрой ACE-Tray перед запуском лаунчера NYRIX.',
-    noteEn: 'Supported on Elite Ring-0 bypass. Close ACE-Tray before launching NYRIX.'
+    api: 'DirectX 12 · UE5',
+    focus: 'UE5 Stutter Fix',
+    noteRu: 'Оптимизирует планировщик потоков и шейдерный кеш Unreal Engine 5 для ровного FPS на больших картах.',
+    noteEn: 'Tunes thread scheduling and Unreal Engine 5 shader caching for steady frame times on large maps.'
+  },
+  {
+    id: 'tarkov',
+    name: 'Tarkov',
+    tier: 'PRO',
+    priceRu: '2\u00A0800\u00A0₽',
+    priceEn: '$30',
+    api: 'DirectX 11 · Unity',
+    focus: 'RAM & Physical Cores',
+    noteRu: 'Выделяет физические ядра CPU и очищает фоновую нагрузку на ОЗУ — заметно плавнее прицеливание на Streets и Lighthouse.',
+    noteEn: 'Prioritizes physical CPU cores and frees background RAM overhead for smoother scoping on heavy maps.'
   }
 ];
 
 /*
- * 21st.dev Bento Grid with micro-UI widgets + motion.dev Game Compatibility Console
+ * 21st.dev Bento Grid with micro-UI widgets + motion.dev Game Profile Console
  */
 export function UseCasesBento({ lang }) {
   const ru = lang === 'ru';
-  const [selectedGame, setSelectedGame] = useState('rust-off');
+  const [selectedGame, setSelectedGame] = useState('rust');
   const [activeSlot, setActiveSlot] = useState(1);
 
-  const curGame = GAMES.find((g) => g.id === selectedGame) || GAMES[1];
+  const curGame = GAMES.find((g) => g.id === selectedGame) || GAMES[0];
 
   return (
     <section id="audience" className="py-24 border-t border-white/10">
@@ -99,7 +99,7 @@ export function UseCasesBento({ lang }) {
                 {ru ? '03 // СЦЕНАРИИ И ИГРЫ' : '03 // USE CASES & GAMES'}
               </div>
               <h2 className="font-display text-[clamp(26px,3vw,40px)] leading-[1.1] font-extrabold uppercase tracking-tight">
-                {ru ? 'ДЛЯ КОГО СДЕЛАН NYRIX' : 'BUILT FOR EVERY WORKFLOW'}
+                {ru ? 'ДЛЯ КОГО СДЕЛАН NYRIX' : 'BUILT FOR EVERY GAMER'}
               </h2>
             </div>
             <div className="hidden lg:block hazard-bar flex-1 max-w-[360px] mb-2" aria-hidden="true" />
@@ -108,17 +108,16 @@ export function UseCasesBento({ lang }) {
 
         {/* 21st.dev Bento Cards with dedicated micro-UI telemetry headers */}
         <SectionReveal delay={0.04} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-7">
-          {/* Card 01: Gaming */}
           <SpotlightCard innerClassName="p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3.5">
-                <span className="font-mono-tech text-[11px] font-bold text-[#a6ff00]">01 // GAMING</span>
+                <span className="font-mono-tech text-[11px] font-bold text-[#a6ff00]">01 // SHOOTERS</span>
                 <Crosshair className="w-4 h-4 text-[#a6ff00]" />
               </div>
               <div className="p-2.5 mb-4 bg-[#070a0b] border border-white/10 flex items-center justify-between gap-1.5 font-mono-tech text-[10px]">
-                <span className="px-1.5 py-0.5 bg-[#a6ff00]/15 text-[#a6ff00] font-bold">EAC</span>
-                <span className="px-1.5 py-0.5 bg-white/[0.05] text-[#cfd8d2]">VAC</span>
-                <span className="px-1.5 py-0.5 bg-white/[0.05] text-[#cfd8d2]">ACE</span>
+                <span className="px-1.5 py-0.5 bg-[#a6ff00]/15 text-[#a6ff00] font-bold">DX12</span>
+                <span className="px-1.5 py-0.5 bg-white/[0.05] text-[#cfd8d2]">1% LOW</span>
+                <span className="px-1.5 py-0.5 bg-white/[0.05] text-[#cfd8d2]">0.5MS</span>
                 <span className="text-[#7c8a82] ml-auto">30s</span>
               </div>
               <h3 className="font-display text-[17px] font-bold mb-2">
@@ -126,17 +125,16 @@ export function UseCasesBento({ lang }) {
               </h3>
               <p className="text-[14.5px] text-[#b8c4bd] leading-relaxed">
                 {ru
-                  ? 'Поймал бан на сервере — NYRIX обновляет HWID за 30\u00A0секунд. Lite закрывает Oxide/Carbon/uMod и CS2, Elite — Facepunch, Apex, Fortnite и Delta Force.'
-                  : 'Refresh hardware IDs in 30\u00A0seconds. Lite handles Oxide/Carbon/uMod & CS2; Elite covers Facepunch, Apex, Fortnite and Delta Force.'}
+                  ? 'Убираем микрофризы и просадки 1% Low в Rust, CS2, Apex, Fortnite и Delta Force без разгона и риска для железа.'
+                  : 'Eliminates micro-stutters and 1% Low drops in Rust, CS2, Apex, Fortnite and Delta Force with safe OS tuning.'}
               </p>
             </div>
           </SpotlightCard>
 
-          {/* Card 02: Multi-Account interactive 5-slot Vault widget */}
           <SpotlightCard innerClassName="p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3.5">
-                <span className="font-mono-tech text-[11px] font-bold text-[#a6ff00]">02 // MULTI-ACC</span>
+                <span className="font-mono-tech text-[11px] font-bold text-[#a6ff00]">02 // PRESETS</span>
                 <Layers className="w-4 h-4 text-[#a6ff00]" />
               </div>
               <div className="p-2 mb-4 bg-[#070a0b] border border-white/10 grid grid-cols-5 gap-1 font-mono-tech text-[10px]">
@@ -157,75 +155,73 @@ export function UseCasesBento({ lang }) {
                 ))}
               </div>
               <h3 className="font-display text-[17px] font-bold mb-2">
-                {ru ? 'Мультиаккаунтинг' : 'Multi-Account Vault'}
+                {ru ? '5 профилей Vault' : '5-Slot Preset Vault'}
               </h3>
               <p className="text-[14.5px] text-[#b8c4bd] leading-relaxed">
                 {ru
-                  ? 'До 5\u00A0раздельных профилей в HWID Vault на одной машине. Антифрод и анти-спам платформ не связывают сессии между собой.'
-                  : 'Keep up to 5\u00A0isolated hardware profiles on one PC so anti-fraud systems never link separate sessions.'}
+                  ? 'Отдельные пресеты P1–P5 под соревновательные шутеры, стрим, монтаж и тихий ночной режим в 1 клик.'
+                  : 'Store up to 5 tailored profiles (P1–P5) for competitive play, streaming, editing and quiet mode with 1-click swap.'}
               </p>
             </div>
           </SpotlightCard>
 
-          {/* Card 03: Resale Steam */}
           <SpotlightCard innerClassName="p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3.5">
-                <span className="font-mono-tech text-[11px] font-bold text-[#a6ff00]">03 // RESALE</span>
-                <PackageCheck className="w-4 h-4 text-[#a6ff00]" />
+                <span className="font-mono-tech text-[11px] font-bold text-[#a6ff00]">03 // STREAMING</span>
+                <Radio className="w-4 h-4 text-[#a6ff00]" />
               </div>
               <div className="p-2.5 mb-4 bg-[#070a0b] border border-white/10 flex items-center justify-between gap-2 font-mono-tech text-[10px]">
                 <span className="inline-flex items-center gap-1.5 text-[#a6ff00] font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#a6ff00]" />
-                  CLEAN HWID
+                  NVENC P6
                 </span>
-                <span className="text-[#9aa7a0]">0 TRACES</span>
+                <span className="text-[#9aa7a0]">0 DROPS</span>
               </div>
               <h3 className="font-display text-[17px] font-bold mb-2">
-                {ru ? 'Ресейл Steam' : 'Steam Resale'}
+                {ru ? 'Стримы и OBS' : 'Streaming & OBS'}
               </h3>
               <p className="text-[14.5px] text-[#b8c4bd] leading-relaxed">
                 {ru
-                  ? 'Свежий аппаратный профиль под каждую сделку — покупатель получает аккаунт без следов прошлого железа и кешей.'
-                  : 'Fresh hardware profile for every handoff so accounts stay clean of prior machine caches and tokens.'}
+                  ? 'Разделение приоритетов CPU и резерв GPU-кодировщика NVENC: трансляция на Kick или Twitch идёт без просадок FPS.'
+                  : 'Splits CPU threads and reserves NVENC encoder headroom so Kick or Twitch streams stay smooth at high FPS.'}
               </p>
             </div>
           </SpotlightCard>
 
-          {/* Card 04: VPN & Affiliate */}
           <SpotlightCard innerClassName="p-6 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-2 mb-3.5">
-                <span className="font-mono-tech text-[11px] font-bold text-[#a6ff00]">04 // VPN & AFFILIATE</span>
+                <span className="font-mono-tech text-[11px] font-bold text-[#a6ff00]">04 // NETWORK</span>
                 <GlobeLock className="w-4 h-4 text-[#a6ff00]" />
               </div>
               <div className="p-2.5 mb-4 bg-[#070a0b] border border-white/10 flex items-center justify-between gap-1.5 font-mono-tech text-[10px] text-[#cfd8d2]">
-                <span>MAC</span>
+                <span>TCP</span>
                 <span className="text-[#a6ff00]">·</span>
-                <span>GUID</span>
+                <span>UDP</span>
                 <span className="text-[#a6ff00]">·</span>
-                <span>SMBIOS</span>
-                <span className="text-[#a6ff00] ml-auto font-bold">ROTATE</span>
+                <span>QOS</span>
+                <span className="text-[#a6ff00] ml-auto font-bold">LOW PING</span>
               </div>
               <h3 className="font-display text-[17px] font-bold mb-2">
-                {ru ? 'VPN / Affiliate' : 'VPN / Affiliate'}
+                {ru ? 'Стабильный пинг' : 'Low-Jitter Network'}
               </h3>
               <p className="text-[14.5px] text-[#b8c4bd] leading-relaxed">
                 {ru
-                  ? 'Сброс привязки устройства для VPN-сервисов и партнёрских сетей без переустановки Windows.'
-                  : 'Reset machine bindings for VPN tools and affiliate networks without reinstalling Windows.'}
+                  ? 'Тонкая настройка буферов сетевой карты, отключение Nagle и приоритет игровых пакетов без сторонних прокси.'
+                  : 'Optimizes NIC buffers, disables Nagle delay and prioritizes game traffic natively without extra tunnels.'}
               </p>
             </div>
           </SpotlightCard>
         </SectionReveal>
 
-        {/* Interactive 21st.dev Game & Anti-Cheat Compatibility Console */}
+        {/* Interactive 21st.dev Game Optimization Console */}
         <SectionReveal delay={0.07}>
           <SpotlightCard innerClassName="p-5 sm:p-6">
             <div className="flex items-center justify-between gap-4 flex-wrap mb-4">
               <span className="font-mono-tech text-[12px] font-bold uppercase tracking-wider text-white inline-flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#a6ff00]" />
-                {ru ? 'Проверка совместимости — выбери свою игру:' : 'Compatibility check — pick your game:'}
+                {ru ? 'Подбор пресета — выбери свою игру:' : 'Preset matcher — pick your game:'}
               </span>
               <div className="flex flex-wrap gap-1.5 p-1 bg-[#080a0c] border border-white/12">
                 {GAMES.map((g) => {
@@ -275,18 +271,18 @@ export function UseCasesBento({ lang }) {
                       </div>
                       <div className="px-3 py-2 bg-[#0d1114] border border-white/10">
                         <div className="font-mono-tech text-[10px] uppercase text-[#7f8c85]">
-                          {ru ? 'Античит' : 'Anti-Cheat'}
+                          {ru ? 'Графический API' : 'Graphics API'}
                         </div>
                         <div className="font-mono-tech text-[12.5px] font-bold text-white mt-0.5">
-                          {curGame.ac}
+                          {curGame.api}
                         </div>
                       </div>
                       <div className="px-3 py-2 bg-[#0d1114] border border-white/10">
                         <div className="font-mono-tech text-[10px] uppercase text-[#7f8c85]">
-                          Windows 11 24H2
+                          {ru ? 'Фокус пресета' : 'Tuning Focus'}
                         </div>
                         <div className="font-mono-tech text-[12.5px] font-bold text-[#dce5df] mt-0.5">
-                          {curGame.win24}
+                          {curGame.focus}
                         </div>
                       </div>
                     </div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ExternalLink, MessageCircle, Plus } from 'lucide-react';
+import { BookOpen, MessageCircle, Plus } from 'lucide-react';
 import { MotionTabs, SectionReveal, SpotlightCard } from './UiPrimitives';
 
 const FAQ_ITEMS = [
@@ -10,10 +10,10 @@ const FAQ_ITEMS = [
     cat: 'plans',
     catLabelRu: 'ТАРИФЫ',
     catLabelEn: 'PLANS',
-    qRu: 'Какой тариф мне брать — Lite или Elite?',
-    qEn: 'Which tier should I pick — Lite or Elite?',
-    aRu: 'Для моддовых серверов Rust (Oxide / Carbon / uMod), CS2, GTA Online, мультиаккаунтинга и ресейла хватает Lite (1\u00A0100\u00A0₽). Для официальных Facepunch Rust, Apex Legends, Fortnite и Delta Force нужен Elite (2\u00A0800\u00A0₽) с ядерным драйвером.',
-    aEn: 'Modded Rust (Oxide / Carbon / uMod), CS2, GTA Online, multi-account and resale are covered by Lite ($12). Official Facepunch Rust, Apex Legends, Fortnite and Delta Force require Elite ($30) with the kernel driver.'
+    qRu: 'Какой тариф выбрать — Lite или Pro?',
+    qEn: 'Which plan should I pick — Lite or Pro?',
+    aRu: 'Для базовой очистки Windows 11, отключения фоновых служб и пресетов под CS2 и Valorant хватает Lite (1\u00A0100\u00A0₽). Для Rust, Apex, Fortnite, Tarkov, тонкой настройки CPU Ryzen X3D / Intel и сетевого QoS лучше подходит Pro (2\u00A0800\u00A0₽).',
+    aEn: 'Lite ($12) covers core Windows 11 cleanup, power plans and presets for CS2 & Valorant. Pro ($30) adds 0.50 ms timer lock, GPU MSI Mode, Ryzen X3D / Intel affinity and QoS network tuning.'
   },
   {
     id: 'win24h2',
@@ -23,30 +23,30 @@ const FAQ_ITEMS = [
     catLabelEn: 'WIN 11 / BIOS',
     qRu: 'Работает ли NYRIX на Windows\u00A011 24H2?',
     qEn: 'Does NYRIX work on Windows 11 24H2?',
-    aRu: 'Lite работает на Windows\u00A011 24H2 полностью. Elite раскатывается на 24H2 через BootBypass (SMSS-phase loader). Перед запуском Elite нужно отключить Memory Integrity (HVCI) в «Изоляции ядра».',
-    aEn: 'Lite runs natively on Windows 11 24H2. Elite deploys on 24H2 via BootBypass (SMSS-phase loader). Disable Memory Integrity (HVCI) in Core Isolation before launching Elite.'
+    aRu: 'Да, обе версии полностью совместимы с Windows\u00A010 и Windows\u00A011 24H2. Перед запуском рекомендуется включить XMP/EXPO для памяти в BIOS и оставить Game Mode активным.',
+    aEn: 'Yes, both Lite and Pro fully support Windows 10 and Windows 11 24H2. Enabling RAM XMP/EXPO in BIOS and Windows Game Mode is recommended.'
   },
   {
-    id: 'bios',
+    id: 'files',
     num: '03',
     cat: 'system',
     catLabelRu: 'WIN 11 / BIOS',
     catLabelEn: 'WIN 11 / BIOS',
-    qRu: 'Нужно ли выключать Secure Boot или TPM\u00A02.0?',
-    qEn: 'Do I need to disable Secure Boot or TPM 2.0?',
-    aRu: 'Нет. Secure Boot = ON и TPM\u00A02.0 = ON должны оставаться включёнными в BIOS — современные античиты проверяют их как точки доверия.',
-    aEn: 'No. Keep Secure Boot = ON and TPM 2.0 = ON in BIOS because modern anti-cheats verify their trust status.'
+    qRu: 'Меняет ли утилита файлы самих игр?',
+    qEn: 'Does the utility modify game files?',
+    aRu: 'Нет. NYRIX работает исключительно со штатными системными параметрами Windows (план питания, таймер, приоритеты IRQ, сетевые буферы и очистка временных кешей) и не вмешивается в исполняемые файлы игр.',
+    aEn: 'No. NYRIX only adjusts native Windows configuration parameters (power plan, timer resolution, IRQ priority, network buffers and temp shader caches) without touching game binaries.'
   },
   {
     id: 'revert',
     num: '04',
     cat: 'safety',
-    catLabelRu: 'БЕЗОПАСНОСТЬ',
+    catLabelRu: 'ОТКАТ',
     catLabelEn: 'SAFETY',
-    qRu: 'Есть ли откат, если нужно вернуть исходный HWID?',
-    qEn: 'Can I roll back to my original HWID?',
-    aRu: 'Да, в лаунчере встроен Откат (Revert). Перед первым спуфом утилита сохраняет зашифрованный бэкап оригинальных серийников с проверкой SHA-256.',
-    aEn: 'Yes, the launcher includes 1-click Revert. Before the first spoof, it saves an encrypted SHA-256 verified backup of your original serials.'
+    qRu: 'Есть ли откат, если нужно вернуть стоковые настройки?',
+    qEn: 'Can I roll back to stock Windows settings?',
+    aRu: 'Да, в лаунчере встроен Откат (Revert). Перед первым применением пресета утилита сохраняет зашифрованный снимок исходных параметров с проверкой SHA-256.',
+    aEn: 'Yes, 1-click Revert is built in. Before applying any preset, the app saves a SHA-256 verified snapshot of your original Windows configuration.'
   },
   {
     id: 'trial',
@@ -56,27 +56,26 @@ const FAQ_ITEMS = [
     catLabelEn: 'PLANS',
     qRu: 'Как работает бесплатный Trial на 24\u00A0часа?',
     qEn: 'How does the free 24-hour Trial work?',
-    aRu: 'Активируется прямо в окне триала вверху страницы или в кабинете — один раз на ПК, без банковской карты, с полным функционалом Lite.',
-    aEn: 'Activate it from the Trial window at the top of the page or inside the account portal — once per PC, no card required, full Lite features.'
+    aRu: 'Активируется прямо в окне триала вверху страницы или в демо-кабинете — один раз на ПК, без банковской карты, с полным набором профилей Lite.',
+    aEn: 'Activate it from the Trial box at the top of the page or inside the demo portal — once per PC, no card required, full Lite presets included.'
   },
   {
     id: 'reinstall',
     num: '06',
     cat: 'safety',
-    catLabelRu: 'БЕЗОПАСНОСТЬ',
+    catLabelRu: 'ОТКАТ',
     catLabelEn: 'SAFETY',
     qRu: 'Нужно ли переустанавливать Windows или игры?',
-    qEn: 'Do I need to reinstall Windows or my games?',
-    aRu: 'Нет. Закрой игры, античиты, Steam, Discord, браузеры и вытащи USB-флешки — лаунчер почистит следы и обновит HWID за ~30\u00A0секунд.',
-    aEn: 'No. Close games, anti-cheats, Steam, Discord, browsers and unplug USB drives — the launcher cleans traces and resets HWID in ~30 seconds.'
+    qEn: 'Do I need to reinstall Windows or games?',
+    aRu: 'Нет. Все настройки применяются поверх текущей системы за ~30\u00A0секунд, личные файлы, сохранения и установленные игры остаются нетронутыми.',
+    aEn: 'No. All optimizations apply safely on top of your existing Windows installation in ~30 seconds without touching personal files or game saves.'
   }
 ];
 
 /*
  * ui.shadcn.com Accordion + 21st.dev category tabs + motion.dev spring height animation
- * Keeps the first 2 high-intent questions open by default so key facts stay scannable immediately.
  */
-export function FaqAccordion({ lang }) {
+export function FaqAccordion({ lang, onOpenCabinet }) {
   const ru = lang === 'ru';
   const [cat, setCat] = useState('all');
   const [openIds, setOpenIds] = useState(['tier', 'win24h2']);
@@ -182,34 +181,30 @@ export function FaqAccordion({ lang }) {
           </div>
         </SectionReveal>
 
-        {/* Inline help strip linking full pre-launch guide + Telegram support */}
         <SectionReveal delay={0.07}>
           <SpotlightCard innerClassName="px-5 py-4 flex items-center justify-between gap-4 flex-wrap">
             <div className="font-mono-tech text-[12px] text-[#cfd8d2]">
               <span className="text-[#a6ff00] font-bold mr-2">DOCS //</span>
               {ru
-                ? 'Подробная пошаговая настройка BIOS, HVCI и чистки следов — в полном гайде или поддержке.'
-                : 'Step-by-step BIOS, HVCI and trace cleanup instructions live in the full guide or Telegram support.'}
+                ? 'Подробная инструкция по XMP, Game Mode, MSI Mode и откату доступна в интерактивном чек-листе выше.'
+                : 'Step-by-step XMP, Game Mode, MSI Mode and Revert steps are available in the interactive checklist above.'}
             </div>
             <div className="flex items-center gap-3 flex-wrap">
               <a
-                href="https://nyrix.ru/guide.html"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#tiers"
                 className="inline-flex items-center gap-1.5 font-mono-tech text-[11.5px] font-bold uppercase text-white hover:text-[#a6ff00] border border-white/15 hover:border-[#a6ff00]/50 px-3.5 py-2 bg-[#0a0d0f] transition-colors"
               >
-                <span>{ru ? 'Полный гайд' : 'Full Guide'}</span>
-                <ExternalLink className="w-3.5 h-3.5 text-[#a6ff00]" />
+                <BookOpen className="w-3.5 h-3.5 text-[#a6ff00]" />
+                <span>{ru ? 'Чек-лист ПК' : 'PC Checklist'}</span>
               </a>
-              <a
-                href="https://t.me/nyrix_support_bot"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono-tech text-[11.5px] font-bold uppercase text-[#060708] bg-[#a6ff00] hover:brightness-105 px-3.5 py-2 transition-all"
+              <button
+                type="button"
+                onClick={onOpenCabinet}
+                className="inline-flex items-center gap-1.5 font-mono-tech text-[11.5px] font-bold uppercase text-[#060708] bg-[#a6ff00] hover:brightness-105 px-3.5 py-2 transition-all cursor-pointer"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                <span>@nyrix_support_bot</span>
-              </a>
+                <span>{ru ? 'Демо-кабинет' : 'Demo Portal'}</span>
+              </button>
             </div>
           </SpotlightCard>
         </SectionReveal>

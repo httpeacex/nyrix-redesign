@@ -130,17 +130,17 @@ export function MotionTabs({ items, value, onChange, layoutId, className = '', c
   );
 }
 
-/* 21st.dev / recent.design continuous architectural compatibility marquee strip */
+/* 21st.dev / recent.design continuous architectural gaming telemetry marquee strip */
 const MARQUEE_ITEMS = [
-  { tag: 'RUST OFFICIAL', meta: 'FACEPUNCH · EAC', accent: true },
-  { tag: 'RUST MODDED', meta: 'OXIDE · CARBON · uMOD', accent: false },
-  { tag: 'WINDOWS 11 24H2', meta: 'BOOTBYPASS · SMSS', accent: true },
-  { tag: 'CS2 / GTA ONLINE', meta: 'VAC · SOCIAL CLUB', accent: false },
-  { tag: 'APEX LEGENDS', meta: 'KERNEL RING-0', accent: true },
-  { tag: 'DELTA FORCE', meta: 'ACE ANTI-CHEAT', accent: false },
-  { tag: 'HWID VAULT', meta: '5 PROFILES · HOT SWAP', accent: true },
-  { tag: 'AMD + INTEL', meta: 'HYPERVISOR CPU SPOOF', accent: false },
-  { tag: '1-CLICK REVERT', meta: 'SHA-256 BACKUP', accent: true }
+  { tag: 'RUST', meta: '1% LOW BOOST · DX12', accent: true },
+  { tag: 'WINDOWS 11 24H2', meta: 'HIGH-RES TIMER · 0.5MS', accent: false },
+  { tag: 'CS2 / VALORANT', meta: 'LOW INPUT LATENCY', accent: true },
+  { tag: 'APEX LEGENDS', meta: 'GPU MSI MODE · QOS', accent: false },
+  { tag: 'FORTNITE', meta: 'SHADER CACHE CLEAN', accent: true },
+  { tag: 'DELTA FORCE', meta: 'FRAME PACING TUNED', accent: false },
+  { tag: 'PRESET VAULT', meta: '5 PROFILES · HOT SWAP', accent: true },
+  { tag: 'AMD + INTEL', meta: 'X3D & P-CORE AFFINITY', accent: false },
+  { tag: '1-CLICK REVERT', meta: 'SHA-256 SNAPSHOT', accent: true }
 ];
 
 export function CompatibilityMarquee() {

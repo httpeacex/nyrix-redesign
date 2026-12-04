@@ -3,7 +3,6 @@ import { AnimatePresence, motion, MotionConfig, useScroll, useSpring, useTransfo
 import {
   ArrowRight,
   Check,
-  ExternalLink,
   Menu,
   Sparkles,
   X,
@@ -28,14 +27,14 @@ import { FaqAccordion } from './components/FaqAccordion';
 
 const PRICES = {
   ru: {
-    '1':  { days: '01', lite: '280',      liteSub: '1\u00A0день · разовый запуск',    elite: '750',      eliteSub: '1\u00A0день · Kernel + AMD',    cur: '₽' },
-    '7':  { days: '07', lite: '650',      liteSub: '7\u00A0дней · ≈93\u00A0₽/день',   elite: '1\u00A0400', eliteSub: '7\u00A0дней · ≈200\u00A0₽/день', cur: '₽' },
-    '30': { days: '30', lite: '1\u00A0100', liteSub: '30\u00A0дней · ≈37\u00A0₽/день', elite: '2\u00A0800', eliteSub: '30\u00A0дней · ≈93\u00A0₽/день', cur: '₽' }
+    '1':  { days: '01', lite: '280',      liteSub: '1\u00A0день · разовый пресет',     pro: '750',      proSub: '1\u00A0день · Pro Engine + QoS',    cur: '₽' },
+    '7':  { days: '07', lite: '650',      liteSub: '7\u00A0дней · ≈93\u00A0₽/день',    pro: '1\u00A0400', proSub: '7\u00A0дней · ≈200\u00A0₽/день',    cur: '₽' },
+    '30': { days: '30', lite: '1\u00A0100', liteSub: '30\u00A0дней · ≈37\u00A0₽/день', pro: '2\u00A0800', proSub: '30\u00A0дней · ≈93\u00A0₽/день',    cur: '₽' }
   },
   en: {
-    '1':  { days: '01', lite: '3',  liteSub: '1\u00A0day · single reset',   elite: '8',  eliteSub: '1\u00A0day · Kernel + AMD',  cur: '$' },
-    '7':  { days: '07', lite: '7',  liteSub: '7\u00A0days · $1.00/day',    elite: '15', eliteSub: '7\u00A0days · $2.14/day',    cur: '$' },
-    '30': { days: '30', lite: '12', liteSub: '30\u00A0days · $0.40/day',   elite: '30', eliteSub: '30\u00A0days · $1.00/day',   cur: '$' }
+    '1':  { days: '01', lite: '3',  liteSub: '1\u00A0day · single preset',  pro: '8',  proSub: '1\u00A0day · Pro Engine + QoS', cur: '$' },
+    '7':  { days: '07', lite: '7',  liteSub: '7\u00A0days · $1.00/day',     pro: '15', proSub: '7\u00A0days · $2.14/day',       cur: '$' },
+    '30': { days: '30', lite: '12', liteSub: '30\u00A0days · $0.40/day',    pro: '30', proSub: '30\u00A0days · $1.00/day',      cur: '$' }
   }
 };
 
@@ -44,7 +43,7 @@ export default function App() {
   const [period, setPeriod] = useState('30');
   const [menuOpen, setMenuOpen] = useState(false);
   const [modal, setModal] = useState(null);
-  const [trialUsed, setTrialUsed] = useState(false);
+  const [trialClaimed, setTrialClaimed] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
   const heroRef = useRef(null);
@@ -60,14 +59,6 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
-
-  useEffect(() => {
-    if (!/(^|\.)nyrix\.ru$/i.test(window.location.hostname) && !window.NYRIX_ENABLE_API) return;
-    fetch('/api/trial/web-status', { method: 'POST', credentials: 'same-origin' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d && d.used) setTrialUsed(true); })
-      .catch(() => {});
-  }, []);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -101,15 +92,14 @@ export default function App() {
 
   const navItems = [
     { href: '#launcher', label: ru ? 'Лаунчер' : 'Launcher' },
-    { href: '#tiers', label: ru ? 'Lite / Elite' : 'Compare' },
-    { href: '#audience', label: ru ? 'Для кого' : 'Use cases' },
+    { href: '#tiers', label: ru ? 'Lite / Pro' : 'Compare' },
+    { href: '#audience', label: ru ? 'Игры' : 'Games' },
     { href: '#pricing', label: ru ? 'Тарифы' : 'Pricing' },
     { href: '#faq', label: 'FAQ' }
   ];
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* 21st.dev + motionsites.ai Spatial Interactive Background */}
       <CyberBackground />
 
       <a
@@ -140,7 +130,7 @@ export default function App() {
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={lang === code}
-                  className={`min-w-[34px] h-[26px] px-2 font-mono-tech text-[11px] font-bold uppercase transition-colors ${
+                  className={`min-w-[34px] h-[26px] px-2 font-mono-tech text-[11px] font-bold uppercase transition-colors cursor-pointer ${
                     lang === code ? 'bg-[#a6ff00] text-[#060708]' : 'text-[#8e9a93] hover:text-white'
                   }`}
                 >
@@ -177,16 +167,6 @@ export default function App() {
                   </li>
                 );
               })}
-              <li>
-                <a
-                  href="https://nyrix.ru/guide.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono-tech text-[12px] font-semibold uppercase tracking-wider text-[#cfd8d2] hover:text-[#a6ff00] transition-colors whitespace-nowrap"
-                >
-                  {ru ? 'Гайд' : 'Guide'}
-                </a>
-              </li>
             </ul>
           </nav>
 
@@ -194,7 +174,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setModal('cabinet')}
-              className="hidden sm:inline-flex items-center gap-2 min-h-[40px] px-4 border border-[#a6ff00]/50 bg-[#a6ff00]/12 hover:bg-[#a6ff00] hover:text-[#060708] font-mono-tech text-[11.5px] font-bold uppercase tracking-wider text-white transition-colors hud-brackets whitespace-nowrap"
+              className="hidden sm:inline-flex items-center gap-2 min-h-[40px] px-4 border border-[#a6ff00]/50 bg-[#a6ff00]/12 hover:bg-[#a6ff00] hover:text-[#060708] font-mono-tech text-[11.5px] font-bold uppercase tracking-wider text-white transition-colors hud-brackets whitespace-nowrap cursor-pointer"
             >
               {ru ? 'Кабинет' : 'Account'}
             </button>
@@ -209,7 +189,6 @@ export default function App() {
             </button>
           </div>
         </div>
-        {/* motion.dev Scroll Progress Bar */}
         <motion.div
           style={{ scaleX }}
           className="h-[2px] origin-left bg-gradient-to-r from-[#a6ff00]/40 via-[#a6ff00] to-white shadow-[0_0_12px_#a6ff00]"
@@ -239,18 +218,6 @@ export default function App() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href="https://nyrix.ru/guide.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-between min-h-[54px] border-b border-white/10 font-display text-[16px] font-bold uppercase"
-                >
-                  <span>{ru ? 'Гайд перед запуском' : 'Pre-launch Guide'}</span>
-                  <ExternalLink className="w-4 h-4 text-[#a6ff00]" />
-                </a>
-              </li>
             </ul>
             <ChamferButton full onClick={() => { setMenuOpen(false); setModal('cabinet'); }}>
               {ru ? 'Взять триал 24ч / Кабинет' : 'Claim 24h Trial / Account'}
@@ -260,34 +227,32 @@ export default function App() {
       </AnimatePresence>
 
       <main id="top" className="relative z-10">
-        {/* ==================== SECTION 1: HERO (CLEAN 3D POP-OUT HAZMAT STAGE + TOP TRIAL WINDOW) ==================== */}
+        {/* ==================== SECTION 1: HERO (HD KICK HAZMAT WINDOW + TOP TRIAL 24H) ==================== */}
         <section ref={heroRef} className="min-h-[100svh] pt-[96px] pb-12 flex items-center relative overflow-hidden">
           <div className="wrap">
             <div className="grid grid-cols-1 lg:grid-cols-[44px_minmax(0,4.8fr)_minmax(0,7.2fr)] gap-8 items-center">
-              {/* Behance Vertical Left HUD Rail */}
               <aside className="hidden lg:flex flex-col items-center gap-6 py-4 border-r border-white/10 lime-rail" aria-label="Быстрые разделы">
                 <a href="#launcher" className="font-mono-tech text-[11px] font-bold tracking-[0.15em] uppercase text-[#8e9a93] hover:text-[#a6ff00] transition-colors">
                   <b className="text-[#a6ff00] mb-1">+</b> {ru ? 'ЛАУНЧЕР' : 'LAUNCHER'}
                 </a>
                 <a href="#tiers" className="font-mono-tech text-[11px] font-bold tracking-[0.15em] uppercase text-[#8e9a93] hover:text-[#a6ff00] transition-colors">
-                  <b className="text-[#a6ff00] mb-1">+</b> {ru ? 'ЗАЩИТА' : 'DEFENSE'}
+                  <b className="text-[#a6ff00] mb-1">+</b> {ru ? 'БУСТЕР' : 'BOOST'}
                 </a>
                 <a href="#pricing" className="font-mono-tech text-[11px] font-bold tracking-[0.15em] uppercase text-[#8e9a93] hover:text-[#a6ff00] transition-colors">
                   <b className="text-[#a6ff00] mb-1">+</b> {ru ? 'ТАРИФЫ' : 'PRICING'}
                 </a>
-                <a href="https://nyrix.ru/guide.html" target="_blank" rel="noopener noreferrer" className="font-mono-tech text-[11px] font-bold tracking-[0.15em] uppercase text-[#8e9a93] hover:text-[#a6ff00] transition-colors">
-                  <b className="text-[#a6ff00] mb-1">+</b> {ru ? 'ГАЙД' : 'GUIDE'}
+                <a href="#faq" className="font-mono-tech text-[11px] font-bold tracking-[0.15em] uppercase text-[#8e9a93] hover:text-[#a6ff00] transition-colors">
+                  <b className="text-[#a6ff00] mb-1">+</b> FAQ
                 </a>
               </aside>
 
-              {/* REDESIGNED HERO VISUAL STAGE — Native HD Kick Hazmat cleanly fitted INSIDE the chamfered studio window */}
+              {/* HERO VISUAL STAGE — Native HD Kick Hazmat cleanly fitted inside the chamfered studio window */}
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 className="relative flex flex-col items-center justify-center order-2 lg:order-none"
               >
-                {/* Architectural Chamfered Studio Window containing the HD Cutout Kick Hazmat */}
                 <div className="relative w-full max-w-[440px]">
                   <div className="p-[1px] chamfer-lg bg-gradient-to-b from-[#a6ff00]/50 via-white/14 to-[#a6ff00]/28 shadow-[0_28px_72px_rgba(0,0,0,0.78)]">
                     <div
@@ -297,10 +262,8 @@ export default function App() {
                           'radial-gradient(ellipse 68% 56% at 52% 46%, rgba(166,255,0,0.14) 0%, rgba(18,28,16,0.52) 50%, #080b0c 85%)'
                       }}
                     >
-                      {/* Top thin hazard stripe accent */}
                       <div className="hazard-bar--thin absolute top-0 inset-x-0 z-20 opacity-90" aria-hidden="true" />
 
-                      {/* Oversized subtle backdrop editorial typography */}
                       <motion.div
                         style={{ y: bgWordY }}
                         aria-hidden="true"
@@ -311,18 +274,16 @@ export default function App() {
                         </div>
                       </motion.div>
 
-                      {/* Clean top telemetry labels — clear of helmet and rifle barrel */}
                       <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between font-mono-tech text-[10.5px] tracking-wider">
                         <span className="text-[#8e9b93] font-semibold">UNIT 01</span>
                         <span className="px-2.5 py-1 bg-[#070a0b]/90 border border-[#a6ff00]/45 text-[#a6ff00] font-bold">
-                          EAC · OXIDE
+                          RUST · DX12
                         </span>
                       </div>
 
-                      {/* Native HD Kick Hazmat scaled cleanly to fit inside the studio window */}
                       <img
                         src="./media/hero-rust-hazmat.png"
-                        alt="Персонаж Rust в защитном костюме Kick Hazmat"
+                        alt="Персонаж Rust в костюме Kick Hazmat"
                         width={409}
                         height={814}
                         decoding="async"
@@ -330,7 +291,6 @@ export default function App() {
                         className="absolute left-[51%] -translate-x-1/2 bottom-[42px] h-[calc(100%-64px)] w-auto max-w-[92%] object-contain object-bottom z-10 pointer-events-none select-none"
                       />
 
-                      {/* Soft dark grounding gradient behind bottom dock */}
                       <div
                         className="absolute inset-x-0 bottom-[42px] h-14 pointer-events-none z-[15]"
                         style={{
@@ -338,11 +298,10 @@ export default function App() {
                         }}
                       />
 
-                      {/* Integrated opaque status dock cleanly grounding the bottom edge */}
                       <div className="absolute inset-x-0 bottom-0 z-20 h-[44px] px-4 border-t border-white/10 bg-[#080b0c] flex items-center justify-between font-mono-tech text-[11px]">
                         <span className="inline-flex items-center gap-2 text-[#e4ede7] font-semibold">
                           <span className="w-2 h-2 rounded-full bg-[#a6ff00] shadow-[0_0_8px_#a6ff00]" />
-                          HWID SPOOF READY
+                          GAME MODE READY
                         </span>
                         <span className="text-[#a6ff00] font-bold">RUST · WIN 11 24H2</span>
                       </div>
@@ -364,7 +323,7 @@ export default function App() {
                 </div>
 
                 <h1 className="font-display text-[clamp(34px,4.2vw,58px)] leading-[1.03] font-extrabold uppercase tracking-[-0.025em] mb-4">
-                  {ru ? 'HWID СПУФЕР' : 'HWID SPOOFER'}
+                  {ru ? 'FPS БУСТЕР' : 'FPS BOOSTER'}
                 </h1>
 
                 <div className="flex items-center gap-3.5 mb-4">
@@ -376,11 +335,11 @@ export default function App() {
 
                 <p className="text-[16.5px] leading-relaxed text-[#c6d0ca] max-w-[56ch] mb-5">
                   {ru
-                    ? 'Поймал бан в Rust, CS2 или Apex — запустил NYRIX, перезагрузился и зашёл с чистым железом. 30\u00A0секунд работы на Windows\u00A010/11 24H2 без переустановки системы.'
-                    : 'Caught a hardware ban in Rust, CS2 or Apex — run NYRIX, reboot, and play on a clean machine in 30\u00A0seconds on Windows\u00A010/11 24H2 without reinstalling OS.'}
+                    ? 'Фризы, просадки 1% Low и скачки пинга в Rust, CS2 или Apex — запусти NYRIX, примени игровой пресет и играй плавно. 30\u00A0секунд настройки Windows\u00A010/11 24H2 с откатом в 1\u00A0клик.'
+                    : 'Stutters, 1% Low drops and ping spikes in Rust, CS2 or Apex — run NYRIX, apply a game preset and play smoothly in 30\u00A0seconds on Windows\u00A010/11 24H2 with 1-click Revert.'}
                 </p>
 
-                {/* DEDICATED TOP TRIAL 24H WINDOW (21st.dev BorderBeam + Shimmer CTA) */}
+                {/* DEDICATED TOP TRIAL 24H WINDOW */}
                 <SpotlightCard beam featured className="mb-5" innerClassName="p-5">
                   <div className="flex items-center justify-between gap-3 flex-wrap mb-3">
                     <div className="flex items-center gap-2.5 flex-wrap">
@@ -390,8 +349,8 @@ export default function App() {
                       </span>
                       <span className="font-mono-tech text-[11px] text-[#a6ff00] font-semibold inline-flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#a6ff00]" />
-                        {trialUsed
-                          ? (ru ? 'Уже использован на этом ПК' : 'Already used on this PC')
+                        {trialClaimed
+                          ? (ru ? 'Активирован в демо-режиме' : 'Activated in demo mode')
                           : (ru ? 'Доступен на этом ПК' : 'Available on this PC')}
                       </span>
                     </div>
@@ -403,7 +362,7 @@ export default function App() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-4 font-mono-tech text-[11.5px] text-[#d5dfd9]">
                     <span className="inline-flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 text-[#a6ff00] shrink-0" />
-                      {ru ? 'Все функции Lite' : 'Full Lite features'}
+                      {ru ? 'Все профили Lite' : 'Full Lite presets'}
                     </span>
                     <span className="inline-flex items-center gap-1.5">
                       <Check className="w-3.5 h-3.5 text-[#a6ff00] shrink-0" />
@@ -427,7 +386,7 @@ export default function App() {
                   </div>
                 </SpotlightCard>
 
-                {/* Quick Clickable Launcher Screenshot Preview Strip right in the Hero */}
+                {/* Quick Clickable Launcher Screenshot Preview Strip */}
                 <div className="flex flex-wrap items-stretch gap-3">
                   <a
                     href="#launcher"
@@ -435,7 +394,7 @@ export default function App() {
                   >
                     <img
                       src="./media/launcher-screen-1-main.png"
-                      alt="Превью скриншота лаунчера NYRIX"
+                      alt="Превью скриншота лаунчера NYRIX Engine"
                       className="w-24 h-14 object-cover border border-[#a6ff00]/40 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
                     />
                     <div className="min-w-0">
@@ -448,11 +407,10 @@ export default function App() {
                     </div>
                   </a>
 
-                  <a
-                    href="https://t.me/nyrix_support_bot"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-3 px-3.5 py-2 border border-white/12 bg-[#0a0d0f]/90 backdrop-blur-md hover:border-[#a6ff00]/60 transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => setModal('cabinet')}
+                    className="inline-flex items-center gap-3 px-3.5 py-2 border border-white/12 bg-[#0a0d0f]/90 backdrop-blur-md hover:border-[#a6ff00]/60 transition-colors text-left cursor-pointer"
                   >
                     <svg width="40" height="40" viewBox="0 0 21 21" fill="#ffffff" aria-hidden="true">
                       <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zM14 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z" />
@@ -463,20 +421,19 @@ export default function App() {
                       <rect x="9" y="18" width="4" height="2" /><rect x="15" y="18" width="2" height="3" /><rect x="18" y="19" width="3" height="2" />
                     </svg>
                     <div className="font-mono-tech text-[10.5px] leading-snug text-[#8b9891]">
-                      <strong className="block text-white text-[11px]">TELEGRAM</strong>
-                      @nyrix_support_bot
+                      <strong className="block text-white text-[11px]">PORTFOLIO DEMO</strong>
+                      NYRIX Gaming UI
                     </div>
-                  </a>
+                  </button>
                 </div>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* 21st.dev / recent.design Hardware & Anti-Cheat Compatibility Marquee */}
         <CompatibilityMarquee />
 
-        {/* ==================== SECTION 2: LAUNCHER SCREENSHOTS + SHADCN AREA CHART + 21ST.DEV ANIMATED BEAM HUB ==================== */}
+        {/* ==================== SECTION 2: LAUNCHER SCREENSHOTS + SHADCN AREA CHART + ANIMATED BEAM HUB ==================== */}
         <section id="launcher" className="py-24">
           <div className="wrap">
             <SectionReveal>
@@ -490,8 +447,8 @@ export default function App() {
                   </h2>
                   <p className="text-[16px] text-[#939e97] max-w-[62ch] mt-2">
                     {ru
-                      ? 'Смотри 3 экрана десктопного лаунчера (Защита, 5 профилей HWID Vault, Очистка + Revert) или протестируй интерактивный спуфер прямо здесь.'
-                      : 'Inspect all 3 desktop launcher screens (Protection, 5-profile HWID Vault, Cleaner + Revert) or test the interactive spoofer sandbox.'}
+                      ? 'Смотри 3 экрана десктопного лаунчера (Бустер, 5 игровых профилей, Очистка кеша + Revert) или протестируй интерактивный оптимизатор прямо здесь.'
+                      : 'Inspect all 3 desktop launcher screens (Booster, 5 Game Presets, Cache Cleaner + Revert) or test the interactive optimizer sandbox.'}
                   </p>
                 </div>
                 <div className="hidden xl:block hazard-bar flex-1 max-w-[300px] mb-2" aria-hidden="true" />
@@ -503,20 +460,19 @@ export default function App() {
               <ShadcnAreaChart lang={lang} />
             </SectionReveal>
 
-            {/* Upgraded 21st.dev AnimatedBeam CPU Hub */}
             <SectionReveal delay={0.07}>
               <KernelPipelineHub lang={lang} />
             </SectionReveal>
           </div>
         </section>
 
-        {/* ==================== SECTION 3: 21ST.DEV + SHADCN EDITIONS MATRIX, 3-STEP LAUNCH TIMELINE & CHECKLIST ==================== */}
+        {/* ==================== SECTION 3: EDITIONS MATRIX, 3-STEP LAUNCH TIMELINE & CHECKLIST ==================== */}
         <EditionsAndFlow lang={lang} onOpenCabinet={() => setModal('cabinet')} />
 
-        {/* ==================== SECTION 4: 21ST.DEV BENTO USE CASES & INTERACTIVE GAME CONSOLE ==================== */}
+        {/* ==================== SECTION 4: BENTO USE CASES & INTERACTIVE GAME CONSOLE ==================== */}
         <UseCasesBento lang={lang} />
 
-        {/* ==================== SECTION 5: PRICING & PAYMENT (ROLLING DIGITS + SAVINGS BADGE) ==================== */}
+        {/* ==================== SECTION 5: PRICING & PAYMENT ==================== */}
         <section id="pricing" className="py-24 border-t border-white/10">
           <div className="wrap">
             <SectionReveal>
@@ -558,8 +514,8 @@ export default function App() {
                     {ru ? '24\u00A0часа · один раз на ПК' : '24\u00A0hours · once per PC'}
                   </div>
                   <ul className="hud-list">
-                    <li>Все функции тарифа Lite без оплаты</li>
-                    <li>Сброс дисков, SMBIOS, MAC и следов</li>
+                    <li>Все пресеты тарифа Lite без оплаты</li>
+                    <li>Очистка DX12 шейдеров, кеша и автозагрузки</li>
                     <li>Без привязки банковской карты</li>
                   </ul>
                 </div>
@@ -587,11 +543,11 @@ export default function App() {
                     {pack.liteSub}
                   </div>
                   <ul className="hud-list">
-                    <li>Rust Modded, CS2, GTA, мультиаккаунтинг</li>
-                    <li>Multi-profile HWID Vault (до 5&nbsp;профилей)</li>
-                    <li>Discord anti-link cleanup и очистка браузеров</li>
+                    <li>Готовые пресеты Rust, CS2, GTA V и Valorant</li>
+                    <li>Multi-profile Preset Vault (до 5&nbsp;профилей)</li>
+                    <li>Очистка кеша DirectX 12, Steam и браузеров</li>
                     <li>Любая Windows&nbsp;10/11, включая 24H2</li>
-                    <li>Автообновления · hourly channel</li>
+                    <li>Автообновление профилей под патчи</li>
                   </ul>
                 </div>
                 <div className="mt-6">
@@ -607,26 +563,26 @@ export default function App() {
                 </span>
                 <div>
                   <span className="inline-block font-mono-tech text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 border border-white/15 bg-white/[0.04] text-[#cfd8d2] mb-3.5">
-                    03 // KERNEL + AMD
+                    03 // PRO ENGINE
                   </span>
-                  <h3 className="font-display text-[22px] font-extrabold uppercase mb-2">ELITE</h3>
+                  <h3 className="font-display text-[22px] font-extrabold uppercase mb-2">PRO</h3>
                   <div className="font-display text-[40px] font-extrabold leading-none whitespace-nowrap mb-1.5">
-                    <AnimatedPrice value={pack.elite} currency={pack.cur} />
+                    <AnimatedPrice value={pack.pro} currency={pack.cur} />
                   </div>
                   <div className="font-mono-tech text-[12px] text-[#8d9992] mb-5 whitespace-nowrap">
-                    {pack.eliteSub}
+                    {pack.proSub}
                   </div>
                   <ul className="hud-list">
-                    <li>Всё из Lite плюс ядерный Kernel Driver</li>
-                    <li>Rust Official, Apex, Fortnite*, Delta Force</li>
-                    <li>Premium AMD CPU спуф в комплекте</li>
-                    <li>Windows&nbsp;10/11 · 24H2 через BootBypass</li>
+                    <li>Всё из Lite плюс 0.50 ms Engine &amp; MSI Mode</li>
+                    <li>Тюнинг Rust, Apex, Fortnite, Delta Force, Tarkov</li>
+                    <li>CPU Affinity для AMD Ryzen X3D и Intel</li>
+                    <li>Сетевой QoS стек и профиль Stream + OBS</li>
                     <li>Приоритетная поддержка · ответ &lt;1ч</li>
                   </ul>
                 </div>
                 <div className="mt-6">
                   <ChamferButton variant="secondary" full onClick={() => setModal('cabinet')}>
-                    {ru ? 'Купить Elite' : 'Buy Elite'}
+                    {ru ? 'Купить Pro' : 'Buy Pro'}
                   </ChamferButton>
                 </div>
               </SpotlightCard>
@@ -638,8 +594,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* ==================== SECTION 6: SHADCN/UI + MOTION.DEV INTERACTIVE FAQ ACCORDION ==================== */}
-        <FaqAccordion lang={lang} />
+        {/* ==================== SECTION 6: INTERACTIVE FAQ ACCORDION ==================== */}
+        <FaqAccordion lang={lang} onOpenCabinet={() => setModal('cabinet')} />
       </main>
 
       {/* CLOSING & FOOTER */}
@@ -648,12 +604,12 @@ export default function App() {
           <SpotlightCard beam className="mb-14" innerClassName="p-7 sm:p-9 flex items-center justify-between gap-6 flex-wrap">
             <div>
               <h2 className="font-display text-[clamp(22px,2.8vw,34px)] font-extrabold uppercase mb-2">
-                {ru ? 'ГОТОВ ЗАЙТИ С ЧИСТОЙ МАШИНОЙ?' : 'READY FOR A CLEAN MACHINE?'}
+                {ru ? 'ГОТОВ ИГРАТЬ БЕЗ ФРИЗОВ?' : 'READY FOR STUTTER-FREE FPS?'}
               </h2>
               <p className="text-[16px] text-[#bfc9c3] max-w-[54ch]">
                 {ru
-                  ? 'Проверь работу NYRIX на бесплатном Trial 24\u00A0часа — все функции Lite, сброс за 30\u00A0секунд и откат Revert.'
-                  : 'Test NYRIX with the free 24-hour Trial — full Lite edition, 30-second reset, and 1-click Revert.'}
+                  ? 'Проверь NYRIX на бесплатном Trial 24\u00A0часа — все профили Lite, настройка за 30\u00A0секунд и безопасный откат Revert.'
+                  : 'Test NYRIX with the free 24-hour Trial — full Lite presets, 30-second tuning, and 1-click stock Revert.'}
               </p>
             </div>
             <div className="flex items-center gap-3 flex-wrap">
@@ -678,7 +634,7 @@ export default function App() {
                 NYRIX
               </a>
               <p className="mt-3.5 text-[14px] text-[#98a49d] max-w-[44ch] leading-relaxed">
-                Утилита для сброса HWID между сессиями: modded игровые серверы, мультиаккаунтинг, ресейл аккаунтов, сброс VPN / Affiliate. Ответственность за использование лежит на владельце ключа.
+                Концепт десктопной игровой утилиты оптимизации FPS, стабильности 1% Low и задержки ввода для Windows 10/11. Демонстрационный UI/UX-проект для портфолио.
               </p>
               <FooterPaymentMarks />
             </div>
@@ -687,39 +643,42 @@ export default function App() {
               <h3 className="font-mono-tech text-[12px] font-bold uppercase tracking-wider text-[#a6ff00] mb-3.5">Навигация</h3>
               <ul className="flex flex-col gap-2.5 list-none p-0 m-0 text-[14.5px] text-[#c2cdc6]">
                 <li><a href="#launcher" className="hover:text-[#a6ff00]">Лаунчер и телеметрия</a></li>
-                <li><a href="#tiers" className="hover:text-[#a6ff00]">Lite или Elite</a></li>
-                <li><a href="#audience" className="hover:text-[#a6ff00]">Для кого</a></li>
+                <li><a href="#tiers" className="hover:text-[#a6ff00]">Lite или Pro</a></li>
+                <li><a href="#audience" className="hover:text-[#a6ff00]">Игры и сценарии</a></li>
                 <li><a href="#pricing" className="hover:text-[#a6ff00]">Тарифы и оплата</a></li>
               </ul>
             </div>
 
             <div>
-              <h3 className="font-mono-tech text-[12px] font-bold uppercase tracking-wider text-[#a6ff00] mb-3.5">Документы</h3>
+              <h3 className="font-mono-tech text-[12px] font-bold uppercase tracking-wider text-[#a6ff00] mb-3.5">Ресурсы</h3>
               <ul className="flex flex-col gap-2.5 list-none p-0 m-0 text-[14.5px] text-[#c2cdc6]">
-                <li><a href="https://nyrix.ru/guide.html" target="_blank" rel="noopener noreferrer" className="hover:text-[#a6ff00]">Гайд перед запуском</a></li>
-                <li><a href="https://nyrix.ru/terms.html" target="_blank" rel="noopener noreferrer" className="hover:text-[#a6ff00]">Пользовательское соглашение</a></li>
-                <li><a href="https://nyrix.ru/privacy.html" target="_blank" rel="noopener noreferrer" className="hover:text-[#a6ff00]">Политика конфиденциальности</a></li>
-                <li><a href="https://nyrix.ru/offer.html" target="_blank" rel="noopener noreferrer" className="hover:text-[#a6ff00]">Публичная оферта</a></li>
+                <li><a href="#tiers" className="hover:text-[#a6ff00]">Чек-лист перед запуском</a></li>
+                <li><a href="#faq" className="hover:text-[#a6ff00]">Частые вопросы (FAQ)</a></li>
+                <li><a href="https://github.com/httpeacex/nyrix-redesign" target="_blank" rel="noopener noreferrer" className="hover:text-[#a6ff00]">Исходный код на GitHub</a></li>
               </ul>
             </div>
 
             <div>
-              <h3 className="font-mono-tech text-[12px] font-bold uppercase tracking-wider text-[#a6ff00] mb-3.5">Поддержка</h3>
+              <h3 className="font-mono-tech text-[12px] font-bold uppercase tracking-wider text-[#a6ff00] mb-3.5">Портфолио</h3>
               <ul className="flex flex-col gap-2.5 list-none p-0 m-0 text-[14.5px] text-[#c2cdc6]">
-                <li><a href="https://t.me/nyrix_support_bot" target="_blank" rel="noopener noreferrer" className="hover:text-[#a6ff00]">Telegram: @nyrix_support_bot</a></li>
-                <li><a href="https://nyrix.ru/account/login.html" target="_blank" rel="noopener noreferrer" className="hover:text-[#a6ff00]">Личный кабинет</a></li>
+                <li>
+                  <button type="button" onClick={() => setModal('cabinet')} className="hover:text-[#a6ff00] cursor-pointer">
+                    Демо личного кабинета
+                  </button>
+                </li>
+                <li><a href="#launcher" className="hover:text-[#a6ff00]">Интерактивный лаунчер</a></li>
               </ul>
             </div>
           </div>
 
           <div className="pt-5 flex items-center justify-between gap-4 flex-wrap font-mono-tech text-[12px] text-[#85918a]">
-            <span>NYRIX · HWID спуфер · 2026</span>
-            <span>CYBERSHIELD LIME · motion.dev + shadcn/ui + 21st.dev · *Fortnite кроме турниров</span>
+            <span>NYRIX · Gaming Performance Concept · 2026</span>
+            <span>PORTFOLIO SHOWCASE · React 19 + Tailwind v4 + motion.dev + Recharts</span>
           </div>
         </div>
       </footer>
 
-      {/* ACCOUNT / TRIAL MODAL */}
+      {/* PORTFOLIO DEMO MODAL */}
       <AnimatePresence>
         {modal && (
           <motion.div
@@ -741,30 +700,35 @@ export default function App() {
               <SpotlightCard beam innerClassName="p-6">
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <h3 className="font-display text-[17px] font-extrabold uppercase">
-                    {ru ? 'ЛИЧНЫЙ КАБИНЕТ И TRIAL 24Ч' : 'NYRIX ACCOUNT & 24H TRIAL'}
+                    {ru ? 'ДЕМО-КАБИНЕТ И TRIAL 24Ч' : 'DEMO PORTAL & 24H TRIAL'}
                   </h3>
                   <button
                     type="button"
                     onClick={() => setModal(null)}
                     aria-label="Закрыть"
-                    className="w-9 h-9 border border-white/20 hover:border-[#a6ff00] hover:text-[#a6ff00] inline-flex items-center justify-center"
+                    className="w-9 h-9 border border-white/20 hover:border-[#a6ff00] hover:text-[#a6ff00] inline-flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
                 <p className="text-[15px] text-[#c3cdc7] mb-4">
                   {ru
-                    ? 'Выдача ключей, активация бесплатного Trial на 24\u00A0часа и скачивание лаунчера работают через кабинет на nyrix.ru.'
-                    : 'License keys, 24h Trial activation, and launcher downloads live in your nyrix.ru account portal.'}
+                    ? 'Это демонстрационный UI/UX-проект для портфолио. В боевой версии здесь подключается выдача ключа, активация бесплатного Trial 24ч и загрузка инсталлятора NYRIX Engine.'
+                    : 'This is a static frontend portfolio showcase. In production, this dialog connects to license delivery, 24h Trial activation, and installer downloads.'}
                 </p>
                 <div className="p-3.5 bg-[#060809] border border-white/10 font-mono-tech text-[12px] text-[#a6ff00] leading-relaxed mb-5">
-                  API: GET /api/auth/me · POST /api/trial/web-status<br />
-                  Portal: https://nyrix.ru/account/login.html<br />
-                  Support: @nyrix_support_bot
+                  Build: NYRIX Engine v3.9.22-pro (Portfolio Demo)<br />
+                  Stack: React 19 · Vite 6 · Tailwind v4 · Motion · Recharts<br />
+                  Status: {trialClaimed ? 'DEMO TRIAL ACTIVATED' : 'READY FOR DEMO ACTIVATION'}
                 </div>
-                <ChamferButton full href="https://nyrix.ru/account/login.html">
-                  {ru ? 'Перейти в кабинет nyrix.ru' : 'Open nyrix.ru Portal'}
-                  <ExternalLink className="w-4 h-4" />
+                <ChamferButton
+                  full
+                  onClick={() => {
+                    setTrialClaimed(true);
+                    setModal(null);
+                  }}
+                >
+                  {ru ? 'Активировать демо-триал 24ч' : 'Activate Demo 24h Trial'}
                 </ChamferButton>
               </SpotlightCard>
             </motion.div>
